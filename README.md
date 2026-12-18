@@ -1,0 +1,31 @@
+# Photo Lab
+
+Training for the school photo team. Open `index.html` in a browser; there is nothing to install.
+
+Students start with **Assignments** (the kinds of photos the school needs) and use
+**Camera skills** to understand why the settings work.
+
+Before a real event, students use **Plan an event** (`plan.html`). They practise on a sample
+event, then turn the real programme into a picture shot list to print. Plans are saved only in
+the browser they were made in.
+
+## Adding a new kind of photo
+
+1. `js/venues.js`: add the scene. The comment at the top explains how scenes are built.
+2. `js/assignments.js`: add the steps, the challenge and the pocket card.
+
+## Files
+
+- `js/assignments.js`: assignment text, settings, challenges, what-to-say practice and pocket cards.
+- `js/lessons.js`: the camera skills lessons.
+- `js/venues.js`: the school scenes. `js/people.js`: the students and teachers in them.
+- `js/shots.js`: the pictures in the planner, and the practice event.
+- `js/plan.js`, `plan.css`: the planner page.
+- `js/scene.js`: takes the simulated photo (blur, motion, exposure, noise).
+- `js/light.js`: the sun, sky and gnome in the light lesson.
+- `js/frame.js`: framing, the sideways step and the path in the composition lesson.
+- `js/diagrams.js`: the small working diagrams.
+- `js/app.js`: rings, light meter, navigation, practice steps, pocket cards and saved progress.
+
+Blur, movement and angle of view are calculated for a full-frame camera.
+Noise, hand shake, colours and how bright each place is are tuned by eye.
