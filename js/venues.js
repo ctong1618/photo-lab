@@ -105,7 +105,7 @@
       const up = r() > 0.45;
       person(g, {
         x: x, y: 424 + r() * 8, h: 205 + r() * 24, skin: SKIN[n % 6], hair: HAIR[n % 4],
-        style: ['short', 'plaits', 'bob', 'short', 'scarf'][n % 5], scarf: '#3a3f55',
+        style: ['short', 'plaits', 'bob', 'short', n === 9 ? 'scarf' : 'pony'][n % 5], scarf: '#3a3f55',
         top: houses[Math.floor((x + 50) / 275) % 4], bottom: '#30323a', look: r() - 0.7, mouth: up ? 'open' : 'smile',
         arms: up ? [[-150, -170], [140, 175]] : [[-20, 40], [20, -40]]
       });
@@ -115,7 +115,7 @@
   }
   function runners(m) {
     const red = { skin: SKIN[1], hair: HAIR[0], style: 'short', top: '#d5402f', bottom: '#22252e', number: '7' };
-    const blue = { skin: SKIN[3], hair: HAIR[3], style: 'pony', top: '#2f6fb5', bottom: '#22252e', number: '4' };
+    const blue = { skin: SKIN[4], hair: HAIR[3], style: 'pony', top: '#2f6fb5', bottom: '#22252e', number: '4' };
     return function (g) {
       function go(who, how, pose) { person(g, Object.assign({}, who, pose, how)); }
       if (m === 0) go(red, { x: 60, y: 598, h: 450, look: 0.6, eyes: 'down', mouth: 'flat' }, RUN[0]);
@@ -140,23 +140,26 @@
     fill(g, '#b5aa97', -70, -60, 1140, 800);
     fill(g, '#8e8b86', -70, 250, 1140, 160);
     curtain(g, 130, 20, 740, 390, '#23242b');
-    fill(g, '#15181d', 478, 70, 336, 196);
-    fill(g, '#e8eef2', 484, 76, 324, 184);
-    words(g, 'GOOD MORNING', 646, 158, 34, '#2b4a78');
-    words(g, 'Monday assembly', 646, 198, 21, '#54606c');
+    fill(g, '#15181d', 186, 70, 336, 196);
+    fill(g, '#e8eef2', 192, 76, 324, 184);
+    words(g, 'GOOD MORNING', 354, 158, 34, '#2b4a78');
+    words(g, 'Monday assembly', 354, 198, 21, '#54606c');
     // timber stage with steps
     [['#d8ac6c', 396, 16], ['#b98747', 412, 22], ['#cf9f5f', 434, 8], ['#ab7a3d', 442, 22], ['#c69655', 464, 8], ['#9d6e35', 472, 28]].forEach(function (s) {
       fill(g, s[0], 90, s[1], 820, s[2]);
     });
     fill(g, '#c7a271', -70, 500, 1140, 220);
   }
+  // The rostrum stands on the right of the stage, as the audience sees it.
   function speaker(m) {
     const pose = [
       { look: 0, eyes: 'down', mouth: 'flat', arms: [[-14, 30], [14, -30]] },
-      { look: 0.1, eyes: 'shut', mouth: 'open', arms: [[-14, 30], [20, 10]] },
-      { look: 0.15, mouth: 'grin', arms: [[-14, 30], [52, 128]] }
+      { look: -0.1, eyes: 'shut', mouth: 'open', arms: [[-20, -10], [14, -30]] },
+      { look: -0.15, mouth: 'grin', arms: [[-52, -128], [14, -30]] }
     ][m];
     return function (g) {
+      g.save();
+      g.translate(200, 0);
       person(g, Object.assign({ x: 400, y: 400, h: 156, skin: SKIN[4], hair: HAIR[1] }, TEACHER, pose));
       // the rostrum: white top, blue and red panels
       fill(g, '#23357f', 373, 350, 54, 34);
@@ -168,14 +171,15 @@
       const r = rng(5);
       for (let i = 0; i < 46; i++) ball(g, ['#3f7f3d', '#5c9a48', '#c43d97', '#e07cc0', '#e8d26a'][i % 5], 366 + r() * 68, 403 - r() * 13, 2.6);
       g.strokeStyle = '#1c1c1c'; g.lineWidth = 1.6;
-      g.beginPath(); g.moveTo(386, 337); g.quadraticCurveTo(384, 318, 392, 313); g.stroke();
+      g.beginPath(); g.moveTo(414, 337); g.quadraticCurveTo(416, 318, 408, 313); g.stroke();
+      g.restore();
     };
   }
   function audience(g) {
     const r = rng(31);
     [[500, 33], [575, 44], [660, 58]].forEach(function (row) {
       for (let x = -40 + r() * 30; x < 1060; x += row[1] * 2.15) {
-        const n = Math.floor(r() * 12), s = row[1] * (0.94 + r() * 0.12), y = row[0] + r() * 8, scarf = n === 6, plaits = n % 3 === 1;
+        const n = Math.floor(r() * 12), s = row[1] * (0.94 + r() * 0.12), y = row[0] + r() * 8, scarf = n === 6 && row[1] === 44, plaits = n % 3 === 1;
         fill(g, '#e9eae4', x - s * 1.05, y + s * 0.9, s * 2.1, 200);
         if (!scarf) fill(g, SKIN[n % 6], x - s * 0.22, y + s * 0.6, s * 0.44, s * 0.36);
         g.fillStyle = scarf ? '#d9d9d2' : HAIR[n % 4];
@@ -216,7 +220,7 @@
         const inward = n < 3 ? 0.45 : -0.45;
         person(g, Object.assign({
           x: s[0], y: s[1], h: s[2], sit: true, skin: SKIN[(n * 5 + 2) % 6], hair: HAIR[n % 4],
-          style: ['bob', 'short', 'scarf', 'pony', 'short', 'bob'][n], scarf: '#7a6a8c',
+          style: ['bob', 'short', 'plaits', 'pony', 'short', 'bob'][n], scarf: '#7a6a8c',
           top: shirts[n % 5], bottom: '#3a3c44', trousers: true
         }, mood, { look: m === 0 ? 0 : m === 1 && n % 2 ? -inward : inward },
         m === 2 && n % 2 ? { arms: [[-35, 120], [35, -120]] } : {}, m === 0 ? { hold: phone } : {}));
@@ -645,7 +649,7 @@
   const SEATS = [
     { x: 185, u: 7.2, at: 1.5, id: 1, top: '#f5f5f2' },
     { x: 500, u: 6.4, at: 1.9, id: 0, top: '#24467c' },
-    { x: 800, u: 5.6, at: 2.4, id: 4, top: '#c8323c' }
+    { x: 800, u: 5.6, at: 2.4, id: 3, top: '#c8323c' }
   ];
   // What each face does: posing, heads down, sharing a joke, stiff
   const FACES = [
@@ -801,11 +805,11 @@
       }
     },
     assembly: {
-      lens: 35, focus: 10, aim: [0.43, 0.315], tint: [1.12, 0.98, 0.74],
+      lens: 35, focus: 10, aim: [0.57, 0.315], tint: [1.12, 0.98, 0.74],
       layers: function (st) {
         return [
-          { key: 'stage', at: 13, paint: assemblyStage, area: [-0.06, -0.05, 1.12, 0.78, 2600], spot: [0.46, 0.3, 0.42, 0.35] },
-          { key: 'speaker' + st.m, at: 10, paint: speaker(st.m), area: [0.3, 0.2, 0.2, 0.22, 6500], speed: 0.25 },
+          { key: 'stage', at: 13, paint: assemblyStage, area: [-0.06, -0.05, 1.12, 0.78, 2600], spot: [0.54, 0.3, 0.42, 0.35] },
+          { key: 'speaker' + st.m, at: 10, paint: speaker(st.m), area: [0.5, 0.2, 0.2, 0.22, 6500], speed: 0.25 },
           { key: 'audience', at: 3, paint: audience, speed: 0.04, tint: [0.36, 0.33, 0.3] }
         ];
       }

@@ -2,8 +2,9 @@
 (function () {
   'use strict';
 
-  const SKIN = ['#f0c8a0', '#d9a273', '#b97f52', '#8d5a3a', '#e6b48a', '#6f452c'];
-  const HAIR = ['#1f1a1a', '#2b211d', '#3a2a20', '#15151a'];
+  // Chosen to look like this school: most students are Chinese, with a few others.
+  const SKIN = ['#f3cfaa', '#ecc096', '#f0c8a0', '#a9744c', '#e8b98e', '#f4d5b4'];
+  const HAIR = ['#1b1818', '#221c1a', '#2a211d', '#15151a'];
 
   function shade(hex, k) {
     const n = parseInt(hex.slice(1), 16);
@@ -154,7 +155,7 @@
 
   // A student in uniform, with a steady but varied look for each number.
   function student(n, extra) {
-    const style = ['short', 'plaits', 'short', 'bob', 'scarf', 'short', 'plaits'][n % 7];
+    const style = n % 21 === 4 ? 'scarf' : ['short', 'plaits', 'short', 'bob', 'pony', 'short', 'plaits'][n % 7];
     return Object.assign({
       skin: SKIN[(n * 5 + 1) % 6], hair: HAIR[n % 4], style: style,
       skirt: style !== 'short', trousers: style === 'short', top: '#f5f5f2', bottom: '#e6e8ea',

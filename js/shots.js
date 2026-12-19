@@ -30,11 +30,11 @@
   /* good and bad pictures are scenes; cues: the right one is marked good */
   const EVENT = {
     name: 'Special assembly: talent and prizes',
-    notes: 'A piano blocks the view from the right aisle. Nobody may stand in the centre aisle during the speech.',
+    notes: 'Left and right are as you face the stage. Nobody may stand in the centre aisle during the speech. After the prizes, a piano is moved to the right of the stage and blocks the view from the right aisle.',
     items: [
       {
         time: '8.25', title: 'Everyone seated', who: 'Whole school',
-        script: 'All classes are seated and the welcome screen is on. The speaker is at the rostrum, on the left of the stage. The speech starts in five minutes.',
+        script: 'All classes are seated and the welcome screen is on. The speaker is at the rostrum, on the right of the stage. The speech starts in five minutes.',
         spot: 'back', good: ['assembly', 35, { m: 2 }],
         cues: [{ text: 'While students are still walking in' }, { text: 'When everyone is seated and the screen is on', good: true }, { text: 'After the speech, when they stand up' }],
         lost: ['assembly', 135, { m: 0 }], late: ['group', 35, { mood: 'chat' }],
@@ -44,11 +44,11 @@
       {
         time: '8.30', title: 'Welcome speech', who: 'Principal',
         script: 'The principal thanks the student helpers and raises one hand towards them. Pause for applause.',
-        spot: 'left', good: ['assembly', 135, { m: 2 }],
+        spot: 'right', good: ['assembly', 135, { m: 2 }],
         cues: [{ text: 'When the hand goes up to thank the helpers', good: true }, { text: 'While the principal reads the notes' }, { text: 'As soon as the speech begins' }],
         lost: ['assembly', 35, { m: 1 }], late: ['assembly', 135, { m: 1 }],
         noPlan: 'Still at the back. The speaker is tiny.',
-        why: { spot: 'The rostrum is on the left, and the centre aisle is closed during the speech.', cue: 'The script gives you the best second: one hand up, face up, then a pause.' }
+        why: { spot: 'The rostrum is on the right, and the centre aisle is closed during the speech.', cue: 'The script gives you the best second: one hand up, face up, then a pause.' }
       },
       {
         time: '8.40', title: 'Dance', who: 'Dance club',
@@ -75,7 +75,7 @@
         cues: [{ text: 'While the players read their scores' }, { text: 'At the last bar, when the arms go up', good: true }, { text: 'When the band is tuning up' }],
         lost: ['performance', 50, { m: 2, act: 'band', mood: 'blocked' }], late: ['performance', 50, { m: 0, act: 'band' }],
         noPlan: 'Took forty photos of people reading music, then missed the finish.',
-        why: { spot: 'The players look left at the finish, so from the left you see their faces. The piano blocks the right.', cue: 'Faces are down for the whole piece, except at the last bar.' }
+        why: { spot: 'The players look left at the finish, so from the left you see their faces. By now the piano blocks the right.', cue: 'Faces are down for the whole piece, except at the last bar.' }
       },
       {
         time: '9.25', title: 'Group photo', who: 'Student leaders, two teachers',
