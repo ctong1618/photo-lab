@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if (location.hash) location.replace('practise.html' + location.hash); // the stages used to live here</script>
   <title>Start here · Photo Lab</title>
-  <meta name="description" content="Six stages for a new member of the school photo team, from the first ten pictures to covering an event with confidence.">
+  <meta name="description" content="What Photo Lab is for, what you will get out of it, and where it leads.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d1f1f'/%3E%3Cpath d='M16 8l6.3 3 1.5 6.800-4.300 5.400h-7L8.200 17.800l1.500-6.800z' fill='%23ffa23a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="plan.css">
@@ -14,69 +15,54 @@
   <header class="top">
     <h1><a href="start.html">Photo Lab</a></h1>
     <nav class="tabs" aria-label="Photo Lab">
+      <a href="practise.html">Practise</a>
       <a href="index.html#/sports/1">Lessons</a>
       <a href="kit.html">Know your kit</a>
       <a href="plan.html">Plan an event</a>
     </nav>
   </header>
-  <main class="page">
-    <h2 class="motto">See it. Set it. Feel it.</h2>
-    <p class="lead intro">Musicians practise scales so they can forget them and play. Here, settings are the scales. Take one stage at a time. There’s no rush.</p>
-    <nav aria-label="The six stages"><ol id="path"></ol></nav>
-    <section id="stage" tabindex="-1" aria-label="This stage"></section>
-
-    <details class="more">
-      <summary>Five things to get right</summary>
-      <p>Practise these until you do them without thinking. Everything else you can look up.</p>
-      <ol class="five">
-        <li><a href="index.html#/shutter/5">Hold steady</a></li>
-        <li><a href="index.html#/prizes/5">Focus on the eyes</a></li>
-        <li><a href="index.html#/sports/1">Use a shutter fast enough for the movement</a></li>
-        <li><a href="index.html#/assembly/4">Make the face bright enough</a></li>
-        <li><a href="index.html#/composition/4">Check the background</a></li>
-      </ol>
-    </details>
-    <details class="more">
-      <summary>Help when you need it</summary>
-      <p>You don’t have to finish these. Open one when you have that event, or that problem.</p>
-      <div class="shelf">
-        <div>
-          <h3>Events</h3>
-          <ul>
-            <li><a href="index.html#/sports/1">Sports day</a></li>
-            <li><a href="index.html#/assembly/1">Assembly</a></li>
-            <li><a href="index.html#/campfire/1">Camp and campfire</a></li>
-            <li><a href="index.html#/prizes/1">Prize giving</a></li>
-            <li><a href="index.html#/performances/1">Performances</a></li>
-            <li><a href="index.html#/groups/1">Group photos</a></li>
-            <li><a href="index.html#/trips/1">Trip photos</a></li>
-            <li><a href="index.html#/activities/1">Hands-on</a></li>
-            <li><a href="index.html#/charge/1">Take charge of a group</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>The camera</h3>
-          <ul>
-            <li><a href="kit.html#find">Find the controls</a></li>
-            <li><a href="kit.html#mode">Choose a mode</a></li>
-            <li><a href="kit.html#lens">Choose a lens</a></li>
-            <li><a href="kit.html#fix">Fix a problem</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Why it works</h3>
-          <ul>
-            <li><a href="index.html#/aperture/1">Aperture</a></li>
-            <li><a href="index.html#/shutter/1">Shutter speed</a></li>
-            <li><a href="index.html#/iso/1">ISO</a></li>
-            <li><a href="index.html#/focal/1">Focal length</a></li>
-            <li><a href="index.html#/depth/1">Depth of field</a></li>
-            <li><a href="index.html#/light/1">Light</a></li>
-            <li><a href="index.html#/composition/1">Composition</a></li>
-          </ul>
-        </div>
+  <main>
+    <section class="hello">
+      <div>
+        <h2>Take the pictures people will keep.</h2>
+        <p>You’re on the school photo team. A race is won once. A friend walks up for a prize once. Photo Lab gets you ready, so that when it happens, you catch it.</p>
+        <a class="big" href="practise.html#play">Take your first ten pictures</a>
       </div>
-    </details>
+      <div class="photo"><canvas id="darkroom" role="img" aria-label="A runner breaks the finishing tape with both arms in the air while the crowd cheers"></canvas></div>
+    </section>
+
+    <div class="three">
+      <section>
+        <h3>What you’ll get</h3>
+        <ul>
+          <li>Hands that know the camera, so your eyes can stay on people</li>
+          <li>The confidence to speak up and organise a group</li>
+          <li>A plan, so you’re in the right place before it happens</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Get five things right</h3>
+        <ul>
+          <li>Hold steady</li>
+          <li>Focus on the eyes</li>
+          <li>Be fast enough for the movement</li>
+          <li>Make the face bright enough</li>
+          <li>Check the background</li>
+        </ul>
+        <p>Every good picture stands on these.</p>
+      </section>
+      <section>
+        <h3>Then go and use them</h3>
+        <p>Nobody learns to swim by reading about it. Try one thing here, then do it with a real camera the same day.</p>
+        <p>You’ll miss some. Every photographer does. Look at what went wrong, and take the next one.</p>
+      </section>
+    </div>
+
+    <section class="end">
+      <h3>Where this leads</h3>
+      <p class="say">One day you’ll see a moment, and your hands will already be ready.</p>
+      <p>You won’t be thinking about settings. You’ll be feeling the picture. Cameras will change, but that stays with you, for your family, your friends and your work, for years to come.</p>
+    </section>
   </main>
 
   <script src="js/light.js"></script>
@@ -84,8 +70,6 @@
   <script src="js/people.js"></script>
   <script src="js/venues.js"></script>
   <script src="js/scene.js"></script>
-  <script src="js/page.js"></script>
-  <script src="js/gear.js"></script>
   <script src="js/start.js"></script>
 </body>
 </html>
