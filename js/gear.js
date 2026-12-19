@@ -96,11 +96,11 @@
       other: 'Across the field in daylight, use the 50-400.',
       learn: 'You choose the shutter and aperture, and Auto ISO copes when clouds pass.' },
     { id: 'assembly', title: 'Assembly', lens: '70-180', mm: 135, scene: ['assembly', 135, { m: 2 }], lux: 0,
-      brief: 'You are in the side aisle, and the speaker is walking up. The camera is still set for sports day.', after: 'sports',
+      brief: 'You are in the side aisle, and the speaker is walking up. The rostrum light is on. The camera is still set for sports day.', after: 'sports',
       why: 'Stage lights stay the same, and the bright screen can’t fool the camera.', instead: 'U1, if your team has saved it.',
       t: { mode: 'M', s: 3, a: 2, auto: false, iso: 3, wb: 'Colour temperature', k: 4000, focus: 'AF-S', release: 0 },
       other: 'For the whole hall, change to the 35-100 at 35 mm.',
-      learn: 'Five settings were wrong for the hall. That’s why you set up before the event starts.' },
+      learn: 'Five settings were wrong for the hall. Check the face first. If the rostrum light is off, go up to ISO 3200.' },
     { id: 'campfire', title: 'Camp and campfire', lens: '35-100', mm: 35, scene: ['campfire', 35, { m: 2 }], lux: -4,
       brief: 'You are sitting in the circle. The camera was used in the afternoon sun.', after: 'trips',
       why: 'The flames would fool the camera into making faces too dark.', instead: 'Keep M. Change only the ISO as the fire grows or dies down.',
@@ -167,6 +167,9 @@
   ];
 
   const FIXES = [
+    { q: 'The principal’s face is dark, but the screen beside the rostrum looks perfect. You are on M at 1/125, f/2.8, ISO 800.', a: [
+      ['Raise the ISO until the face looks right', 'Set the exposure for the face and let the screen turn white. Go up one stop at a time, and zoom in on the photo to check.'],
+      ['Slow the shutter to 1/30', 'The face gets brighter, but the speaker moves and your hands shake, so it will be blurred.'], ['Nothing, because the meter reads 0', 'The meter averages the whole picture. It doesn’t know that the face matters most.']] },
     { q: 'You lift the camera and the screen is black. It was working a minute ago.', a: [
       ['Half-press the shutter button', 'The camera sleeps after about 30 seconds to save the battery. A half-press wakes it. Make this a habit as the moment comes near.'],
       ['Change the battery', 'Maybe later. Try the half-press first, because it takes one second.'], ['Reset all the settings', 'You would lose your setup for the whole event.']] },
@@ -259,6 +262,7 @@
     f: 'Zoom: the ring at the <b>front</b> of the 70-180 and 50-400, but the ring next to the camera on the <b>35-100</b>.',
     o: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
     p: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
+    n: 'Measuring the face: on M, raise the ISO yourself. In A, S or P, choose <b>Spot</b> under Metering in the photo shooting menu. It measures at the focus box, so use single-point, not auto-area. Go back to Matrix afterwards.',
     q: 'Following: hold <b>Fn2</b> and turn the back dial to AF-C. In the photo shooting menu, set vibration reduction to Sport.',
     m: 'Moments: hold the <b>release mode button</b>, top left on the back, and turn the back dial to a burst or to single.'
   };

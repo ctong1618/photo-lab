@@ -12,6 +12,8 @@
  * Steps work as in lessons.js, plus:
  * step.diagram  part of the camera to show; leave out for none
  * step.square   true to mark the square that Facebook's photo grid keeps
+ * step.practice true if finishing this step shouldn't mark the assignment as finished
+ * set.t         0 switches off the rostrum light at assembly, so the face is two stops darker
  * step.level    meter reading the camera aims for when it adjusts (default 0)
  * step.mood     how the group in front of you is behaving, or 'blocked' at a performance
  * step.act      'band' to swap the dancers for a band; step.moments: its own Moment names
@@ -83,10 +85,10 @@
       limits: { a: [2, 7], s: [0, 6], f: [1, 4] },
       rings: ['m', 's', 'i'],
       card: {
-        settings: ['Aperture f/2.8 to f/4', 'Shutter 1/125 or faster', 'ISO 800 to 3200', 'White balance about 4000, or the tungsten preset', 'Flash off, shutter sound on silent'],
+        settings: ['Aperture f/2.8 to f/4', 'Shutter 1/125 or faster', 'ISO 800 to 3200: raise it until the face looks right, even if the screen turns white', 'White balance about 4000, or the tungsten preset', 'Flash off, shutter sound on silent'],
         shots: ['Speaker looking up, hands moving', 'The whole hall from the back', 'Students listening or laughing', 'Student leaders on duty', 'The screen or banner that names the event'],
         say: ['“Good morning, I’m from the media team. May I stand at the side during your talk?”'],
-        before: ['Ask the teacher in charge where you may stand', 'Take test shots before everyone arrives', 'Move during applause, not during prayers, pledges or silence']
+        before: ['Ask the teacher in charge where you may stand', 'Face test: put a friend at the rostrum with the lights and screen on, and set the ISO for the face', 'Ask for the rostrum light to be on during the speech', 'Move during applause, not during prayers, pledges or silence']
       },
       steps: [
         {
@@ -105,6 +107,36 @@
           set: { m: 2, a: 2, s: 3, i: 3, f: 3, w: 2 }, use: ['w'], rings: ['s', 'i', 'w']
         },
         {
+          title: 'Why is the speaker’s face dark?',
+          body: '<p>The most common fault at assembly. The stage and the screen are bright, but little light falls on the rostrum. The camera measures the <b>whole picture</b>, finds plenty of light, and leaves the face two stops too dark.</p><p>Turn the ring so it measures <b>the face</b>. The ISO goes up and the speaker appears. The screen turns white, and that’s fine. People look at the face, and the words on the screen can go in the caption.</p><p>Two more causes: the bright screen is right behind the head, or the head is bent over the notes.</p>',
+          set: { m: 2, a: 2, s: 3, i: 3, f: 3, w: 1, t: 0 }, use: ['n'], auto: ['i'], rings: ['n', 's', 'i']
+        },
+        {
+          title: 'Fix it during the speech',
+          body: '<p>You are in M and the face is dark. Don’t wait for it to get better.</p><ol class="fix-steps"><li>Play back one photo and zoom in on the face.</li><li>Raise the <b>ISO</b> one stop, then shoot and check again. Here you need two stops, so the meter reads +2. Trust the face, not the meter.</li><li>Still dark? Check the aperture is f/2.8. Don’t go slower than 1/125.</li><li>Step sideways until the dark curtain is behind the head, not the screen.</li><li>Shoot when the chin comes up and the light reaches the eyes.</li></ol>',
+          practice: true, set: { m: 2, a: 2, s: 3, i: 3, f: 4, w: 1, t: 0 }, use: ['i'], rings: ['s', 'a', 'i'],
+          goals: [{ text: 'The face is bright enough', ok: function (st) { return ev(st) === 2; } }],
+          done: 'That took six clicks on the real camera. Once the face is right, leave the settings alone.'
+        },
+        {
+          title: 'Ask for light before it starts',
+          body: '<p>The best fix isn’t on the camera. Many halls have a light for the rostrum that nobody switched on. Find the person at the lighting desk ten minutes before assembly. What do you say?</p>',
+          set: { m: 2, a: 2, s: 3, i: 3, f: 3, w: 1, t: 0 },
+          choices: [
+            { say: '“Can you make it brighter?”', mood: 'dark', why: 'Brighter where? They may light the curtain or turn up the screen, and the face stays dark. Say which light, and when.' },
+            { say: '“Good morning, I’m from the media team. Could we have the rostrum light on during the speech, please? The speaker’s face is dark in our photos.”', mood: 'lit', good: true, why: 'You said who you are, which light, when, and why. The face is now bright at ISO 800, and the audience sees the speaker better too. If there is no such light, ask whether the screen can be dimmed, then raise your ISO.' },
+            { say: 'Say nothing, and use a flash from the aisle.', mood: 'dark', why: 'From ten metres a small flash hardly helps, and it distracts the speaker and everyone in front of you.' }
+          ]
+        },
+        {
+          title: 'The face test',
+          body: '<p>Do this five minutes before every assembly, and the face won’t be dark when it counts. You need a friend at the rostrum. Read these aloud:</p>',
+          practice: true, set: { m: 2, a: 2, s: 3, i: 3, f: 4, w: 1 },
+          script: ['“Please stand at the rostrum and look at the back of the hall.”', '“Now look down, as if you’re reading.”', '“Thank you. Got it.”'],
+          checks: ['The stage lights and the screen are on, exactly as they will be for the speech', 'I’m on M, 1/125 and f/2.8, standing where I’ll shoot from', 'I raised the ISO until my friend’s face looked right, not until the meter read 0', 'I zoomed in on the photo to check the eyes', 'I wrote the ISO down', 'I’ll check the face again on my first photo of the real speaker'],
+          done: 'You’ve solved it before it happened. If the lights change during assembly, raise or lower only the ISO.'
+        },
+        {
           title: 'Catch people at their best',
           body: '<p>Speakers look down, blink and pull odd faces in the middle of words. Nobody wants that picture in the newsletter.</p><p>Watch for the rhythm. People look up at the <b>end of a sentence</b>. Keep the camera at your eye and press then.</p>',
           set: { m: 0, a: 2, s: 3, i: 3, f: 4, w: 1 }, use: ['m']
@@ -116,12 +148,12 @@
         },
         {
           title: 'Your turn: a usable speaker photo',
-          body: '<p>You are handheld at 135&nbsp;mm. Get a picture the speaker would be happy to see.</p>',
-          set: { m: 0, a: 2, s: 5, i: 0, f: 4, w: 1 }, use: ['m', 's', 'i'],
+          body: '<p>You are handheld at 135&nbsp;mm, and today the rostrum light is broken. Get a picture the speaker would be happy to see.</p>',
+          set: { m: 0, a: 2, s: 5, i: 0, f: 4, w: 1, t: 0 }, use: ['m', 's', 'i'],
           goals: [
             { text: 'Speaker looking up', ok: function (st) { return st.m === 2; } },
             { text: 'Shutter 1/125 or faster', ok: function (st) { return st.s <= 3; } },
-            level
+            { text: 'Face bright enough, whatever the meter says', ok: function (st) { return ev(st) === 2; } }
           ],
           done: 'Good. Take five or six like this and pick the best expression later.'
         }

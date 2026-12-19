@@ -537,7 +537,7 @@
           [t.release ? 'burst' : '', t.k ? 'WB ' + t.k + ' K' : t.wb && t.wb !== 'Auto' ? 'WB ' + t.wb.toLowerCase() : '', j.tripod ? 'tripod' : '', t.area && !j.tripod ? 'one focus box on a face' : ''].filter(Boolean).join(', ')];
       })),
       el('p', {}, [el('b', {}, 'Mode dial: '), 'Same light: M. Light changing: S for action, A for people who are still. No time: P. U1 ______________  U2 ______________  U3 ______________']),
-      el('p', {}, 'These are starting points. Take a test shot, zoom in on the eyes, then adjust the ISO.'),
+      el('p', {}, 'These are starting points. Take a test shot, zoom in on the eyes, then adjust the ISO. Dark face at the rostrum: raise the ISO for the face and let the screen turn white.'),
       table(['Lens', 'For', 'Remember'], Object.keys(LENSES).map(function (k) {
         return [LENSES[k].name, LENSES[k].job, { '35-100': 'Zoom ring is next to the camera', '70-180': 'Zoom ring at the front. Lock it at 70 to carry', '50-400': 'Zoom ring at the front. About f/6.3 from 150 mm up. Check the AF/MF switch' }[k]];
       })),

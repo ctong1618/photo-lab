@@ -809,7 +809,8 @@
       layers: function (st) {
         return [
           { key: 'stage', at: 13, paint: assemblyStage, area: [-0.06, -0.05, 1.12, 0.78, 2600], spot: [0.54, 0.3, 0.42, 0.35] },
-          { key: 'speaker' + st.m, at: 10, paint: speaker(st.m), area: [0.5, 0.2, 0.2, 0.22, 6500], speed: 0.25 },
+          { key: 'speaker' + st.m, at: 10, paint: speaker(st.m), area: [0.5, 0.2, 0.2, 0.22, 6500], speed: 0.25,
+            tint: st.t === 0 && st.mood !== 'lit' ? [0.25, 0.25, 0.26] : [1, 1, 1] }, // rostrum light off: two stops darker
           { key: 'audience', at: 3, paint: audience, speed: 0.04, tint: [0.36, 0.33, 0.3] }
         ];
       }

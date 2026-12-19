@@ -208,6 +208,8 @@ article p { margin: 0 0 10px; max-width: 60ch; }
 .done { min-height: 3.1em; color: var(--good); font-weight: 600; }
 
 .job { padding: 8px 12px; background: var(--card-light); border-radius: 5px; font-size: 15px; }
+.fix-steps { margin: 0 0 12px; padding-left: 22px; }
+.fix-steps li { padding: 2px 0; }
 article a { color: var(--orange-ink); text-underline-offset: 3px; }
 
 .kit { padding: 10px 14px 12px; background: var(--card-light); border-radius: 5px; font-size: 15px; line-height: 1.45; }

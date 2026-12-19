@@ -18,6 +18,7 @@
     v: { name: 'You stand', values: ['Too close', 'Step back', 'Back and left'], say: plain, pitch: 116 },
     e: { name: 'Camera height', values: ['Standing', 'Table height', 'From above'], say: plain, pitch: 116 },
     u: { name: 'The table', values: ['Cluttered', 'Tidied'], say: plain, pitch: 110 },
+    n: { name: 'Camera measures', values: ['Whole picture', 'The face'], say: plain, pitch: 122 },
     l: { name: 'Stage light', values: ['White', 'Red', 'Blue', 'From behind'], say: plain, pitch: 112 },
     o: { name: 'Focus on', values: ['Front row', 'Middle', 'Back row'], say: plain, pitch: 92 },
     f: { name: 'Focal length', values: FOCALS.map(String), say: function (v) { return v + ' mm'; } },
@@ -37,7 +38,7 @@
   };
 
   let lesson = LESSONS[0], stepNo = 0, step = lesson.steps[0];
-  const START = { a: 2, s: 4, i: 2, f: 2, d: 2, p: 2, z: 0, h: 2, c: 0, w: 2, x: 2, y: 2, k: 2, r: 2, m: 0, g: 2, o: 1, q: 0, l: 0, b: 3, v: 2, e: 1, u: 1, sun: 0, lux: 0, mood: '' };
+  const START = { a: 2, s: 4, i: 2, f: 2, d: 2, p: 2, z: 0, h: 2, c: 0, w: 2, x: 2, y: 2, k: 2, r: 2, m: 0, g: 2, o: 1, q: 0, l: 0, b: 3, v: 2, e: 1, u: 1, n: 0, t: 1, sun: 0, lux: 0, mood: '' };
   const state = Object.assign({}, START); // chosen settings, whole marks
   const shown = Object.assign({ view: [0.5, 1 / 3, 1] }, START); // eased towards state
   let diagram = null, diagramKind = null;
@@ -68,7 +69,7 @@
         focus: (visible().includes('p') ? focus(shown) : distance(shown)) * 1000,
         venue: lesson.venue ? {
           id: lesson.venue, w: shown.w, view: shown.view,
-          st: { m: state.m, g: state.g, q: state.q, l: state.l, b: state.b, v: state.v, e: state.e, u: state.u, o: shown.o, mood: state.mood, act: step.act }
+          st: { m: state.m, g: state.g, q: state.q, l: state.l, b: state.b, v: state.v, e: state.e, u: state.u, t: state.t, o: shown.o, mood: state.mood, act: step.act }
         } : null,
         frame: lesson.frame ? PhotoFrame.frame(shown) : null,
         light: lesson.light ? shown : null,
@@ -104,27 +105,30 @@
   function range(r) { return (lesson.limits && lesson.limits[r]) || [0, RINGS[r].values.length - 1]; }
   function clamp(r, v) { return Math.max(range(r)[0], Math.min(range(r)[1], v)); }
 
+  // What the meter says. With the rostrum light off (t: 0) the face is two stops darker than the rest.
+  function reading() { return ev(state) - (state.n && !state.t ? 2 : 0); }
+
   function turn(r, value) {
     value = clamp(r, value);
     if (value === state[r] || !step.use.includes(r)) return;
     state[r] = value;
     if (r === 'f' && step.keep) state.d = value;
     (step.auto || []).forEach(function (other) {
-      const off = ev(state) - (step.level || 0);
+      const off = reading() - (step.level || 0);
       state[other] = clamp(other, state[other] + (other === 'a' ? off : -off));
     });
     refresh();
   }
 
   function refresh() {
-    const off = ev(state);
+    const off = reading();
     Object.keys(RINGS).forEach(function (r) { rings[r].show(state[r]); });
 
     const shownOff = Math.max(-3, Math.min(3, off));
     needle.style.left = pos(shownOff) + '%';
     const m = $('meter');
     m.classList.toggle('level', off === 0);
-    const words = off === 0 ? 'level exposure' : Math.abs(off) + (Math.abs(off) === 1 ? ' stop' : ' stops') + (off > 0 ? ' too bright' : ' too dark');
+    const words = !state.t ? 'meter reads ' + signed(off) : off === 0 ? 'level exposure' : Math.abs(off) + (Math.abs(off) === 1 ? ' stop' : ' stops') + (off > 0 ? ' too bright' : ' too dark');
     m.setAttribute('aria-label', 'Light meter: ' + words);
     const subject = lesson.venue ? lesson.title + ' (' + lesson.place + (lesson.moments ? ', ' + RINGS.m.values[state.m].toLowerCase() : '') + ')'
       : 'a ' + (lesson.light ? 'garden gnome in daylight' : 'pinwheel on a street at dusk');
@@ -132,7 +136,7 @@
       FOCALS[state.f] + ' mm lens' + (lesson.venue ? '' : ' from ' + RINGS.d.values[state.d]) +
       (visible().includes('p') ? ', focused at ' + RINGS.p.values[state.p] + ',' : '') + ' at f/' + APERTURES[state.a] +
       ', 1/' + SHUTTERS[state.s] + ' second, ISO ' + ISOS[state.i] + ': ' + words);
-    $('conditions').textContent = [off === 0 ? 'Exposure level' : words.charAt(0).toUpperCase() + words.slice(1)].concat(
+    $('conditions').textContent = [off === 0 && state.t ? 'Exposure level' : words.charAt(0).toUpperCase() + words.slice(1)].concat(
       lesson.venue ? [lesson.place].concat(flag('handheld') ? 'handheld' : [])
         : [flag('windy') ? 'windy' : 'no wind', flag('handheld') ? 'handheld' : 'on a tripod']
     ).concat(['a', 's', 'i'].filter(function (r) { return !visible().includes(r); }).map(function (r) {
@@ -151,7 +155,7 @@
       const note = $('text').querySelector('.done');
       const msg = all ? step.done : '';
       if (note.textContent !== msg) note.textContent = msg;
-      if (all) finish(lesson.id);
+      if (all && !step.practice) finish(lesson.id);
     }
     settle();
   }
@@ -348,7 +352,7 @@
       checks.addEventListener('change', function () {
         const all = !checks.querySelector('input:not(:checked)');
         done.textContent = all ? step.done : '';
-        if (all) finish(lesson.id);
+        if (all && !step.practice) finish(lesson.id);
       });
       box.append(cue, checks, done);
     }
