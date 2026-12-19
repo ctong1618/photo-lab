@@ -95,7 +95,7 @@
     (function tick(now) {
       const t = length ? Math.min(1, Math.max(0, (now - t0) / length)) : 1;
       const k = 1 - Math.pow(1 - t, 3);
-      Object.keys(RINGS).forEach(function (r) { shown[r] = t === 1 ? state[r] : from[r] + (state[r] - from[r]) * k; });
+      Object.keys(RINGS).concat('lux').forEach(function (r) { shown[r] = t === 1 ? state[r] : from[r] + (state[r] - from[r]) * k; });
       shown.view = goal.map(function (g, n) { return t === 1 ? g : from.view[n] + (g - from.view[n]) * k; });
       draw();
       if (t < 1) raf = requestAnimationFrame(tick);

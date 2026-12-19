@@ -325,6 +325,25 @@
     for (let y = 412; y < 700; y += 26) fill(g, 'rgba(90,55,15,.15)', -70, y, 1140, 2);
     fill(g, 'rgba(255,255,255,.75)', -70, 470, 1140, 4);
   }
+  function hallWindows(g) { // the same hall with the doors open on a bright day
+    hallWall(g);
+    fill(g, fade(g, 124, 400, ['#f2f8ff', '#dcebdc']), -70, 124, 1140, 276);
+    for (let x = -70; x < 1080; x += 114) fill(g, '#8d9196', x, 124, 9, 282);
+    [124, 222, 398].forEach(function (y) { fill(g, '#8d9196', -70, y, 1140, 8); });
+  }
+  function bags(g) { // left on the floor in front of the group
+    [[235, '#2c3e63', 58], [318, '#7a2f35', 50], [590, '#2f5a48', 60], [676, '#3a3a42', 52], [748, '#a8672a', 46]].forEach(function (b) {
+      const x = b[0], w = b[2], y = 662;
+      g.strokeStyle = '#1d1f1f'; g.lineWidth = 4;
+      g.beginPath(); g.arc(x + w / 2, y - w * 0.95, w * 0.2, Math.PI, 0); g.stroke();
+      g.fillStyle = b[1]; g.beginPath(); g.roundRect(x, y - w, w, w, 12); g.fill();
+      g.fillStyle = 'rgba(0,0,0,.22)'; g.beginPath(); g.roundRect(x + w * 0.16, y - w * 0.48, w * 0.68, w * 0.36, 6); g.fill();
+    });
+    [[404, '#4a90c4'], [430, '#d9dcdf'], [538, '#58a06a']].forEach(function (b) { // water bottles
+      g.fillStyle = b[1]; g.beginPath(); g.roundRect(b[0], 622, 14, 40, 4); g.fill();
+      fill(g, '#26282c', b[0] + 3, 615, 8, 8);
+    });
+  }
   // What goes wrong with a face in each shot: [row, place in the row, changes]
   const SLIPS = [
     [['back', 2, { eyes: 'shut' }], ['mid', 4, { look: 0.9, mouth: 'open' }], ['front', 1, { eyes: 'shut' }]],
@@ -345,10 +364,11 @@
   function row(name, mood, shot) {
     const R = ROWS[name];
     return function (g) {
-      if (name === 'back') fill(g, '#7d5a38', R.x - 60, R.y - 2, R.gap * (R.n - 1) + 120, 50);
+      const gap = R.gap * (mood === 'apart' ? 1.3 : 1), left = R.x - (gap - R.gap) * (R.n - 1) / 2;
+      if (name === 'back') fill(g, '#7d5a38', left - 60, R.y - 2, gap * (R.n - 1) + 120, 50);
       for (let k = 0; k < R.n; k++) {
         const n = R.first + k;
-        const o = student(n, { x: R.x + k * R.gap, y: R.y, h: R.h * (1 + ((n * 37) % 7 - 3) * 0.008), mouth: mood === 'ready' ? 'grin' : 'smile' });
+        const o = student(n, { x: left + k * gap, y: R.y, h: R.h * (1 + ((n * 37) % 7 - 3) * 0.008), mouth: mood === 'ready' ? 'grin' : 'smile' });
         if (name === 'front') {
           Object.assign(o, { sit: true, front: true, arms: [[-10, 30], [10, -30]] });
           fill(g, '#263f78', o.x - 34, R.y - 168, 68, 110);
@@ -359,6 +379,7 @@
           if (name === 'back' && k === 4) o.x -= 34;
           if (n % 4 === 1) Object.assign(o, { look: 0.8, mouth: 'open' });
         }
+        if (mood === 'phones') o.look = [-0.9, 0.9, 0, -0.9, 0.9][n % 5]; // several people are taking pictures at once
         if (mood === 'stiff') {
           o.mouth = 'flat';
           if (n % 5 === 2) o.look = -0.8;
@@ -941,17 +962,22 @@
     },
     group: {
       lens: 35, rows: [4, 4.8, 5.6], aim: [0.5, 1 / 3], tint: [1.08, 1, 0.84],
+      viewAt: function (act, m) { return act === 'faults' && m === 0 ? [0.5, 0.32, 0.64] : null; }, // framed too tight
       layers: function (st) {
-        const list = [{ key: 'wall', at: 10, paint: hallWall }];
+        const fault = st.act === 'faults' ? ['cut', 'phones', 'bags', 'apart'][st.m] : '';
+        const dark = st.t === 0; // bright windows behind, so the faces are two stops darker
+        const list = [dark ? { key: 'windows', at: 10, paint: hallWindows, tint: [1, 1, 1] } : { key: 'wall', at: 10, paint: hallWall }];
         if (st.g === 1 && !st.mood) return list.concat([{ key: 'line', at: 8, paint: longLine, speed: 0.06 }]);
         const loose = st.mood ? ['chat', 'cross', 'attention'].includes(st.mood) : st.g === 0;
-        const mood = st.mood || (loose ? 'chat' : 'ready'), shot = st.mood ? 3 : st.m;
-        return list.concat(['back', 'mid', 'front'].map(function (name, n) {
+        const mood = st.mood || (loose ? 'chat' : ['phones', 'apart'].includes(fault) ? fault : 'ready'), shot = st.mood || fault ? 3 : st.m;
+        const people = ['back', 'mid', 'front'].map(function (name, n) {
           return {
             key: name + mood + (loose ? '' : shot), at: 5.6 - n * 0.8, speed: 0.06,
-            area: [0.02, 0.1, 0.96, 0.56, 2500], paint: loose ? crowd(name, mood) : row(name, mood, shot)
+            area: [0.02, 0.1, 0.96, 0.56, 2500], paint: loose ? crowd(name, mood) : row(name, mood, shot),
+            tint: dark ? [0.25, 0.25, 0.25] : undefined
           };
-        }));
+        });
+        return list.concat(people, fault === 'bags' ? { key: 'bags', at: 3.7, paint: bags } : []);
       }
     }
   };

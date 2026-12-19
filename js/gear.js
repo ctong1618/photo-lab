@@ -167,6 +167,12 @@
   ];
 
   const FIXES = [
+    { q: 'A class photo in front of open doors on a sunny day. The garden looks lovely and every face is dark.', a: [
+      ['Turn the group round, so the doors are behind you', 'Now the daylight falls on their faces. If they can’t move, raise the ISO until the faces look right and let the garden turn white.'],
+      ['Trust the meter', 'It averages the whole picture, and the bright garden fools it.'], ['Use a faster shutter', 'That lets in less light, so the faces get darker.']] },
+    { q: 'Three rows in the hall at f/2.8. The front row is sharp and the back row is soft.', a: [
+      ['Use f/5.6 to f/8 and focus on the middle row', 'Hold Fn2 and turn the front dial to single-point, then put the box on a face in the middle row. Raise the ISO to pay for the smaller aperture.'],
+      ['Focus on the back row and stay at f/2.8', 'Then the front row goes soft instead. One thin slice of focus can’t hold three rows.'], ['Use a faster shutter', 'Nobody is moving. The focus zone is too thin.']] },
     { q: 'One dancer in a spotlight, on a black stage. Their white costume has no folds or detail. You are on M at ISO 3200.', a: [
       ['Lower the ISO until the folds appear', 'The spotlight is much brighter than the rest of the stage. Let the stage go dark. Go down one stop at a time, and check the costume.'],
       ['Open the aperture', 'You would let in more light, and it’s too bright already.'], ['Switch to AUTO', 'It sees a black stage and makes the dancer even brighter.']] },

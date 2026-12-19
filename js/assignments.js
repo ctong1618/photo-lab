@@ -14,11 +14,12 @@
  * step.square   true to mark the square that Facebook's photo grid keeps
  * step.practice true if finishing this step shouldn't mark the assignment as finished
  * set.t         0 switches off the rostrum light at assembly, so the face is two stops darker;
- *               2 puts a spotlight on the dancers, so they are two stops brighter
+ *               2 puts a spotlight on the dancers, so they are two stops brighter;
+ *               0 for a group photo puts bright windows behind the group
  * step.level    meter reading the camera aims for when it adjusts (default 0)
  * step.mood     how the group in front of you is behaving, or 'blocked' or 'glow' at a performance
  * set.j         0 leaves the focus box on the curtain between two people at prize giving
- * step.act      'faults' for things that go wrong at prize giving or a performance;
+ * step.act      'faults' for things that go wrong at prize giving, a performance or a group photo;
  *               'band' to swap the dancers for a band; step.moments: its own Moment names
  * step.choices  things to say: { say, good, mood, why }
  * step.script   lines to read aloud; step.checks: boxes to tick afterwards
@@ -384,10 +385,10 @@
       limits: { a: [2, 7], s: [2, 6] },
       rings: ['g', 'a', 'm'],
       card: {
-        settings: ['Tripod, lens about 35 mm', 'Aperture f/5.6 to f/8', 'Shutter 1/60 to 1/125', 'ISO as needed, 1600 to 6400 in a hall', 'Focus on the middle row'],
+        settings: ['Tripod, lens about 35 mm', 'Aperture f/5.6 to f/8', 'Shutter 1/60 to 1/125', 'ISO as needed, 1600 to 6400 in a hall', 'Focus on the middle row', 'Faces dark? Raise the ISO until they look right'],
         shots: ['At least five takes of every group', 'One formal, one waving or cheering', 'The VIPs alone, while everyone is in place', 'One wide view with the whole hall', 'On trips: faces in even light, with the landmark above them'],
-        say: ['“Good morning everyone! Photo team here. Eyes on me, please.”', '“Tallest at the back. Front row, please sit.”', '“If you can’t see my camera, it can’t see you.”', '“Chins up, big smiles. Three, two, one!”', '“Two more, stay there. And done. Thank you!”'],
-        before: ['Set out chairs and benches before the group arrives', 'Choose a plain background, with windows behind you, not behind them', 'Check each bench is steady', 'Very large group: shoot from the stage or a balcony', 'Know the number of people, and who sits in the centre']
+        say: ['“Good morning everyone! Photo team here. Eyes on me, please.”', '“Tallest at the back. Front row, please sit.”', '“If you can’t see my camera, it can’t see you.”', '“Look at this camera first, please. Then I’ll step aside for the phones.”', '“Chins up, big smiles. Three, two, one!”', '“Two more, stay there. And done. Thank you!”'],
+        before: ['Set out chairs and benches before the group arrives', 'Choose a plain background, with windows behind you, not behind them', 'Clear bags and bottles off the floor', 'Check each bench is steady', 'Very large group: shoot from the stage or a balcony', 'Know the number of people, and who sits in the centre', 'Count the faces on your screen before anybody leaves']
       },
       steps: [
         {
@@ -406,11 +407,41 @@
           set: { g: 2, a: 5, s: 3, i: 6, f: 1, o: 1, m: 0 }, use: ['m'], view: [0.5, 0.32, 0.78]
         },
         {
+          title: 'Bright windows, dark faces',
+          body: '<p>The doors behind the group are open and it’s sunny outside. The camera averages the whole picture, so the windows look fine and every face is dark.</p><p>Best fix: <b>turn the whole group round</b>, so the windows are behind <b>you</b> and light their faces. You can also close the doors or curtains.</p><p>If you can’t move anybody, turn the ring to <b>The face</b>. The ISO goes up two stops, and the windows turn white. That’s all right. People look at faces.</p>',
+          set: { g: 2, a: 4, s: 3, i: 3, f: 1, o: 1, m: 3, t: 0, n: 0, lux: 2 }, use: ['n'], auto: ['i'], rings: ['n', 'a', 'i']
+        },
+        {
+          title: 'Four things that spoil the picture',
+          body: '<p>Turn the ring to see each one.</p><ol class="fix-steps"><li><b>Ends cut off.</b> Step back until there is space for one more person on each side. Don’t just zoom wider up close, because that stretches the people at the ends.</li><li><b>Looking everywhere.</b> Parents and friends are taking pictures too, so everyone looks at a different camera. Ask for all eyes on yours first.</li><li><b>Bags in front.</b> Check the floor before you check the faces. Move bags and bottles out of the picture.</li><li><b>Big gaps.</b> Say, “Shoulder to shoulder, please. Everyone move towards the middle.” The faces get bigger too.</li></ol>',
+          set: { g: 2, a: 5, s: 3, i: 6, f: 1, o: 1, m: 0 }, use: ['m'], act: 'faults',
+          moments: ['Ends cut off', 'Looking away', 'Bags in front', 'Big gaps']
+        },
+        {
+          title: 'Five cameras, one group',
+          body: '<p>Three parents and a teacher are holding up phones beside you. The group doesn’t know where to look. What do you say?</p>',
+          mood: 'phones', set: { g: 2, a: 5, s: 3, i: 6, f: 1, o: 1, m: 3 },
+          choices: [
+            { say: 'Take lots of pictures and hope that everyone looks at you in one of them.', mood: 'phones', why: 'With 19 people and five cameras, that almost never happens. One sentence does more than fifty pictures.' },
+            { say: '“Can you all stop taking photos? I’m the official photographer.”', mood: 'cross', why: 'They want a memory too. Now they feel told off, and it shows on everyone’s faces.' },
+            { say: 'Hand up beside your lens: “Everyone, look at this camera first, please. Then I’ll step aside for the phones.”', mood: 'ready', good: true, why: 'Everyone knows where to look, and the parents know their turn is coming. Keep your promise, and step aside when you’ve finished.' }
+          ]
+        },
+        {
+          title: 'Solve it before they arrive',
+          body: '<p>Once 20 people are standing there, you have about two minutes before they get restless. Do the slow jobs first. Read these aloud:</p>',
+          practice: true, set: { g: 2, a: 5, s: 3, i: 6, f: 1, o: 1, m: 3 },
+          script: ['To the teacher: “How many people are coming, and who sits in the centre?”', 'To the teacher: “May we have the windows behind the camera, so the faces are bright?”', 'To your partner: “Please check the rows for hidden faces while I check the camera.”'],
+          checks: ['Chairs and benches are out, and each bench is steady', 'The windows are behind me, not behind the group', 'The floor in front is clear, and the background is plain', 'I put a friend in the front row and another in the back, took a test shot, and zoomed in on both faces', 'There is space for one more person at each end', 'I know how many faces to count before anybody leaves'],
+          done: 'Before you let them go, count the faces on your screen. If one is missing or has closed eyes, say, “Stay there, one more please.”'
+        },
+        {
           title: 'Your turn: the yearbook photo',
-          body: '<p>The student leaders have arrived. Arrange them, set the camera and choose the take to send to the yearbook. You are focused on the middle row.</p>',
-          set: { g: 0, a: 2, s: 3, i: 3, f: 1, o: 1, m: 0 }, use: ['g', 'a', 'm'], auto: ['i', 's'], square: true,
+          body: '<p>The student leaders have arrived, and the benches can’t be moved away from the bright windows. Arrange the group, set the camera and choose the take to send to the yearbook. You are focused on the middle row.</p>',
+          set: { g: 0, a: 2, s: 3, i: 1, f: 1, o: 1, m: 0, t: 0, n: 0, lux: 2 }, use: ['g', 'n', 'a', 'm'], auto: ['i', 's'], rings: ['g', 'n', 'a', 'm'], square: true,
           goals: [
             { text: 'Every face visible', ok: function (st) { return st.g === 2; } },
+            { text: 'Measured on the face, so nobody is dark', ok: function (st) { return st.n === 1; } },
             { text: 'All rows sharp, f/5.6 to f/8', ok: function (st) { return st.a >= 4 && st.a <= 5 && rowsSharp(st); } },
             { text: 'Everyone looking, eyes open', ok: function (st) { return st.m === 3; } }
           ],
