@@ -28,8 +28,21 @@
   function mark(box, names, cls) {
     box.querySelectorAll('.hot').forEach(function (g) { g.classList.toggle(cls, names.includes(g.dataset.c)); });
   }
+  function nearest(box, x, y) { // a fingertip is wider than these buttons, so a near miss counts
+    let best = null, least = Infinity;
+    box.querySelectorAll('.hot').forEach(function (g) {
+      const r = g.getBoundingClientRect();
+      const gap = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+      const d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
+      if (gap < 24 && d < least) { least = d; best = g; }
+    });
+    return best;
+  }
   function onPress(box, act) {
-    box.addEventListener('click', function (e) { const g = e.target.closest('.hot'); if (g) act(g.dataset.c); });
+    box.addEventListener('click', function (e) {
+      const g = e.target.closest('.hot') || nearest(box, e.clientX, e.clientY);
+      if (g) act(g.dataset.c);
+    });
     box.addEventListener('keydown', function (e) {
       const g = e.target.closest('.hot');
       if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); act(g.dataset.c); }
@@ -300,7 +313,7 @@
 
   /* ---------- lenses ---------- */
   const THIRDS = [100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800, 16000];
-  function nearest(v) { return THIRDS.reduce(function (a, b) { return Math.abs(Math.log(b / v)) < Math.abs(Math.log(a / v)) ? b : a; }); }
+  function nearestStop(v) { return THIRDS.reduce(function (a, b) { return Math.abs(Math.log(b / v)) < Math.abs(Math.log(a / v)) ? b : a; }); }
 
   function quiz(box, items, n, right, done) { // items: { q, options: [{ text, good, why }] }
     if (n === items.length) { done(right); return; }
@@ -337,7 +350,7 @@
       update();
     }
     function update() {
-      const N = LENSES[id].open(mm), S = nearest(Math.max(125, mm)), iso = nearest(800 * Math.pow(N / 2.8, 2) * S / 125);
+      const N = LENSES[id].open(mm), S = nearestStop(Math.max(125, mm)), iso = nearestStop(800 * Math.pow(N / 2.8, 2) * S / 125);
       redraw = function () {
         if (scene) scene.render({ a: 2 * Math.log2(N / 1.4), s: Math.log2(1000 / S), i: Math.log2(iso / 100), ev: 0, focal: mm, distance: 0, focus: 0, frame: null, light: null, windy: false, handheld: false,
           view: [0.5, 1 / 3, 1], venue: { id: 'assembly', w: 1, st: { m: 2 }, view: aim(mm) } });

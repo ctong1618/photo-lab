@@ -167,6 +167,12 @@
   ];
 
   const FIXES = [
+    { q: 'Prize giving. Every winner’s face is soft, but the curtain behind them is sharp.', a: [
+      ['Move the focus box onto a face', 'The box was in the gap between the two people, so the camera focused on the curtain. Use single-point, move it with the joystick, then zoom in on the next photo to check.'],
+      ['Use a faster shutter', 'That helps when something moves. Here the curtain is sharp, so the focus is in the wrong place.'], ['Stand further back', 'The box would still be in the gap.']] },
+    { q: 'Prize giving on M. The meter reads 0, but white shirts and foreheads have no detail.', a: [
+      ['Make the picture one stop darker, so the meter reads −1', 'Three clicks of shutter speed or ISO. The dark curtain fooled the meter. Check the shirt again, then leave the settings alone.'],
+      ['Trust the meter', 'It averages the whole picture, and most of it is dark curtain.'], ['Brighten the photos later', 'They are too bright already, and lost detail doesn’t come back.']] },
     { q: 'The principal’s face is dark, but the screen beside the rostrum looks perfect. You are on M at 1/125, f/2.8, ISO 800.', a: [
       ['Raise the ISO until the face looks right', 'Set the exposure for the face and let the screen turn white. Go up one stop at a time, and zoom in on the photo to check.'],
       ['Slow the shutter to 1/30', 'The face gets brighter, but the speaker moves and your hands shake, so it will be blurred.'], ['Nothing, because the meter reads 0', 'The meter averages the whole picture. It doesn’t know that the face matters most.']] },
@@ -262,6 +268,7 @@
     f: 'Zoom: the ring at the <b>front</b> of the 70-180 and 50-400, but the ring next to the camera on the <b>35-100</b>.',
     o: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
     p: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
+    j: 'Focus box: hold <b>Fn2</b> and turn the front dial to single-point, then move the box onto a face with the small joystick.',
     n: 'Measuring the face: on M, raise the ISO yourself. In A, S or P, choose <b>Spot</b> under Metering in the photo shooting menu. It measures at the focus box, so use single-point, not auto-area. Go back to Matrix afterwards.',
     q: 'Following: hold <b>Fn2</b> and turn the back dial to AF-C. In the photo shooting menu, set vibration reduction to Sport.',
     m: 'Moments: hold the <b>release mode button</b>, top left on the back, and turn the back dial to a burst or to single.'

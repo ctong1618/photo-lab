@@ -131,6 +131,33 @@ fieldset .tickbox { padding: 4px 0; }
   .wheel button { flex: 0 0 92px; }
 }
 
+/* iPad sideways: the settings sit beside the photo, so the dials are on screen too */
+@media (min-width: 901px) and (max-height: 800px) {
+  #set .bench { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  #find .told { min-height: 150px; }
+  .seen { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .seen > :not(.finder, .screen) { grid-column: 1 / -1; }
+  .seen .screen { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: space-evenly; }
+}
+/* tablets upright: keep the question in view above the drawings */
+@media (min-width: 721px) and (max-width: 900px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tabs a { white-space: nowrap; padding-inline: 10px; }
+  #find .told { position: sticky; top: 0; z-index: 2; min-height: 0; box-shadow: 0 1px 0 var(--line); }
+}
+.hot, .how { touch-action: manipulation; }
+.bodies svg, .dial-view svg { user-select: none; -webkit-user-select: none; }
+@media (pointer: coarse) {
+  .jobs a { display: inline-flex; align-items: center; min-height: 44px; }
+  #set .goals li { padding-block: 10px; }
+  #set .goals li::before { top: 14px; }
+  #set .goals li::after { top: 17px; }
+  .how { min-height: 44px; padding-inline: 10px; }
+  .zoom input { height: 44px; }
+  .plain-table td a { display: inline-block; padding: 8px 0; margin: -8px 0; }
+  fieldset .tickbox { padding: 9px 0; }
+}
+
 @page { margin: 11mm; }
 @media print {
   .plan > .kit-sheet table { table-layout: auto; font-size: 9.5pt; }

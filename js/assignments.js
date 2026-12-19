@@ -16,7 +16,9 @@
  * set.t         0 switches off the rostrum light at assembly, so the face is two stops darker
  * step.level    meter reading the camera aims for when it adjusts (default 0)
  * step.mood     how the group in front of you is behaving, or 'blocked' at a performance
- * step.act      'band' to swap the dancers for a band; step.moments: its own Moment names
+ * set.j         0 leaves the focus box on the curtain between two people at prize giving
+ * step.act      'faults' for things that go wrong at prize giving;
+ *               'band' to swap the dancers for a band; step.moments: its own Moment names
  * step.choices  things to say: { say, good, mood, why }
  * step.script   lines to read aloud; step.checks: boxes to tick afterwards
  */
@@ -212,10 +214,10 @@
       limits: { a: [2, 7], s: [0, 5], f: [2, 4] },
       rings: ['m', 'f', 's'],
       card: {
-        settings: ['Manual mode, so every winner matches', 'Shutter 1/250', 'Aperture f/2.8 to f/4', 'ISO 800 to 1600, from a test shot', 'Meter at about −1 if the curtain is dark', 'Single focus point on a face'],
+        settings: ['Manual mode, so every winner matches', 'Shutter 1/250', 'Aperture f/2.8 to f/4', 'ISO 800 to 1600, from a test shot', 'Meter at about −1 if the curtain is dark', 'Single focus point on a face, never on the gap between them', 'Three pictures of every winner, because people blink'],
         shots: ['Every winner: both faces, the handshake and the certificate', 'The whole stage with the banner', 'Proud parents, teachers and friends', 'All winners together at the end'],
-        say: ['“This way please!” with your free hand up beside the lens', '“And one more. Thank you, congratulations!”'],
-        before: ['Get the name list in order, and tick names as you shoot', 'Agree with the emcee and the guest where they should pause', 'Test with a friend on stage under the real lights', 'Stand at the centre aisle and don’t block parents']
+        say: ['“This way please!” with your free hand up beside the lens', '“A little lower, please,” if the certificate hides a face', '“And one more. Thank you, congratulations!”'],
+        before: ['Get the name list in order. A friend ticks names and notes any you miss', 'Ask the emcee to wait for your hand to go down before the next name', 'Tape the spot where winners stop and face you', 'Test with a friend on stage under the real lights', 'Stand at the centre aisle and don’t block parents']
       },
       steps: [
         {
@@ -239,11 +241,41 @@
           diagram: 'curtains', set: { m: 1, a: 3, s: 5, i: 0, f: 4 }, use: ['s'], auto: ['i'], level: -1, rings: ['f', 's', 'i']
         },
         {
+          title: 'Sharp curtain, soft faces',
+          body: '<p>Two people stand side by side, and your focus box sits in the <b>gap</b> between them. The camera focuses on the curtain. On the small screen it looks fine, but every face is soft.</p><p>Turn the ring to put the box on <b>a face</b>. Both people are the same distance from you, so one sharp face gives you two.</p><p><b>So it doesn’t happen:</b> move the box to where the winner’s face will be before the first name is called. After the first winner, zoom in on the eyes.</p>',
+          set: { m: 2, a: 2, s: 2, i: 2, f: 4, j: 0 }, use: ['j'], rings: ['j', 'f', 's']
+        },
+        {
+          title: 'Four things that spoil the picture',
+          body: '<p>Turn the ring to see each one.</p><ol class="fix-steps"><li><b>Certificate too high.</b> It hides the chin or mouth. Say, “A little lower, please.”</li><li><b>Eyes shut.</b> You can’t see it happen, so take <b>three pictures</b> of every winner.</li><li><b>Looking at each other.</b> Raise your free hand and call, “This way please!” Shoot when both faces turn.</li><li><b>Somebody in front.</b> Take one step sideways and shoot. Before the event, ask a teacher to keep the centre aisle clear.</li></ol>',
+          set: { m: 0, a: 2, s: 2, i: 2, f: 3 }, use: ['m'], act: 'faults',
+          moments: ['Too high', 'Eyes shut', 'Looking away', 'In front']
+        },
+        {
+          title: 'Fix it in two seconds',
+          body: '<p>The winner is proud, and the certificate is covering half their face. They are about to walk off. What do you call out?</p>',
+          mood: 'high', set: { m: 2, a: 2, s: 2, i: 2, f: 3 },
+          choices: [
+            { say: '“Smile!”', mood: 'high', why: 'They are smiling already, but nobody can see it. Say what to change.' },
+            { say: '“A little lower, please. Look here… and one more. Congratulations!”', mood: 'ready', good: true, why: 'You told them what to move and where to look. “One more” keeps them there for the second and third pictures.' },
+            { say: 'Say nothing, and hope the next one is better.', mood: 'away', why: 'This winner goes up only once. Two seconds of courage gets the family a picture they’ll keep.' }
+          ]
+        },
+        {
+          title: 'Never miss a winner',
+          body: '<p>When names are called too fast, you miss people. You can’t fix that with the camera, so talk to three people before it starts. Read these aloud:</p>',
+          practice: true, set: { m: 2, a: 2, s: 2, i: 2, f: 3 },
+          script: ['To the emcee: “Could you wait until I lower my hand before you call the next name?”', 'To the guest’s helper: “Could our guest pause and look at the camera with each winner?”', 'To the winners in the queue: “Certificate at your chest, stop, and look at me.”'],
+          checks: ['There is tape on the floor where the winners stop', 'I took a test shot of a friend on that tape, under the real lights', 'I zoomed in: eyes sharp, and detail in the white shirt', 'My card has room for three pictures of every winner, and I have a spare battery', 'A friend has the name list, ticks each winner, and notes any we miss', 'I know where to find the winners afterwards, to retake any we missed'],
+          done: 'If you do miss somebody, tell the teacher at once. Retake it on the stage before the guest leaves.'
+        },
+        {
           title: 'Your turn: the next winner',
-          body: '<p>The emcee has called a name. You have one chance.</p>',
-          set: { m: 0, a: 2, s: 4, i: 2, f: 2 }, use: ['m', 'f', 's'],
+          body: '<p>The emcee has called a name. You have one chance, and somebody left the focus box in the middle.</p>',
+          set: { m: 0, a: 2, s: 4, i: 2, f: 2, j: 0 }, use: ['m', 'f', 's', 'j'], rings: ['j', 'm', 'f', 's'],
           goals: [
             { text: 'Both looking at you with the certificate', ok: function (st) { return st.m === 2; } },
+            { text: 'Focus box on a face', ok: function (st) { return st.j === 1; } },
             { text: 'Waist up, nobody cut off (85 mm)', ok: function (st) { return st.f === 3; } },
             { text: 'Shutter 1/250 or faster', ok: function (st) { return st.s <= 2; } },
             { text: 'Faces not too bright: meter at −1', ok: function (st) { return ev(st) === -1; } }

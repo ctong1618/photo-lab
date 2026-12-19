@@ -257,6 +257,22 @@
     });
     fill(g, fade(g, 618, 700, ['#c99a5e', '#a8763f']), -70, 618, 1140, 130);
   }
+  // Somebody in the audience stands up to take their own picture.
+  function standingGuest(g) {
+    ball(g, '#1c1a1c', 655, 408, 62);
+    fill(g, '#39405a', 560, 462, 190, 260);
+    g.strokeStyle = '#39405a'; g.lineWidth = 40; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(580, 500); g.lineTo(545, 345); g.stroke();
+    fill(g, '#17181b', 508, 205, 84, 146);
+  }
+  function phoneScreen(g) {
+    fill(g, '#3a4a8c', 515, 214, 70, 128);
+    [['#a04c78', 534], ['#f4f4f0', 566]].forEach(function (p) {
+      fill(g, p[0], p[1] - 11, 270, 22, 72);
+      ball(g, '#eec39a', p[1], 256, 11);
+    });
+  }
+  // m is a moment, or the name of something that has gone wrong
   function prize(m) {
     const guest = { skin: SKIN[1], hair: HAIR[3], style: 'bob', top: '#7c3a5c', bottom: '#2c2b36', long: true, skirt: true, h: 462, y: 628 };
     const pupil = student(3, { skin: SKIN[2], style: 'short', skirt: false, trousers: true, tie: '#22386e', h: 440, y: 628 });
@@ -269,6 +285,14 @@
       } else if (m === 1) {
         both(Object.assign({ x: 405, look: 0.8, arms: [[-16, 60], [48, 76]] }, holding(-6, -13)),
           { x: 592, look: -0.8, eyes: 'down', arms: [[-48, -76], [8, 3]] });
+      } else if (m === 'high') {
+        both({ x: 412, look: 0, mouth: 'grin', arms: [[-8, -3], [10, 4]] }, { x: 588, look: 0, arms: [[-28, 170], [28, -170]] });
+        certificate(g, 5.2, 588, 262);
+      } else if (m === 'shut' || m === 'away') {
+        const away = m === 'away';
+        both({ x: 412, look: away ? 0.8 : 0, mouth: 'grin', arms: [[-8, -3], [46, 78]] },
+          { x: 588, look: away ? -0.8 : 0, eyes: away ? undefined : 'shut', mouth: 'grin', arms: [[-46, -78], [8, 3]] });
+        certificate(g, 5.2, 500, 322);
       } else if (m === 2) {
         both({ x: 412, look: 0, mouth: 'grin', arms: [[-8, -3], [46, 78]] }, { x: 588, look: 0, mouth: 'grin', arms: [[-46, -78], [8, 3]] });
         certificate(g, 5.2, 500, 322);
@@ -827,12 +851,15 @@
     },
     prize: {
       // the dark curtain fools the meter, so a level reading is a stop too bright
-      lens: 50, focus: 5, aim: [0.5, 0.29], tint: [1.06, 1, 0.9], bias: 1,
+      // with the focus box between the two people, the camera focuses on the curtain
+      lens: 50, focusAt: function (st) { return st.j === 0 ? 8 : 5; }, aim: [0.5, 0.29], tint: [1.06, 1, 0.9], bias: 1,
       layers: function (st) {
+        const fault = st.act === 'faults' ? ['high', 'shut', 'away', 'blocked'][st.m] : st.mood;
+        const pose = ['high', 'shut', 'away'].includes(fault) ? fault : fault ? 2 : st.m;
         return [
           { key: 'stage', at: 8, paint: prizeStage, tint: [0.4, 0.38, 0.4], spot: [0.5, 0.3, 0.5, 0.5] },
-          { key: 'prize' + st.m, at: 5, paint: prize(st.m), area: [-0.06, -0.05, 1.12, 0.78, 2600], speed: [0.9, 0.5, 0.12, 0.9][st.m] }
-        ];
+          { key: 'prize' + pose, at: 5, paint: prize(pose), area: [-0.06, -0.05, 1.12, 0.78, 2600], speed: fault ? 0.12 : [0.9, 0.5, 0.12, 0.9][st.m] }
+        ].concat(fault === 'blocked' ? { key: 'standing guest', at: 2.6, paint: standingGuest, tint: [0.16, 0.16, 0.18] } : [], fault === 'blocked' ? { key: 'phone screen', at: 2.6, paint: phoneScreen } : []);
       }
     },
     performance: {
