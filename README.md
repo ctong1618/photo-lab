@@ -10,7 +10,7 @@ event, then turn the real programme into a picture shot list to print. Plans are
 the browser they were made in.
 
 **Know your kit** (`kit.html`) is about the club's own camera and lenses: a Nikon Z5 II and three
-Tamron zooms. Students find the controls, set the camera for each assignment, choose a lens, fix
+Tamron zooms. Students find the controls, choose a mode (AUTO, P, S, A, M, U1 to U3), set the camera for each assignment, choose a lens, fix
 problems, then repeat it on the real camera. It assumes the camera's buttons are at default settings.
 
 ## Adding a new kind of photo

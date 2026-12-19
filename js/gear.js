@@ -14,7 +14,7 @@
   const CONTROLS = {
     main: { name: 'Back dial', where: 'under your thumb', does: 'Changes the <b>shutter speed</b> in M and S. Nikon calls it the main command dial.', when: 'Sports day: 1/1000 for the runner. Assembly: back down to 1/125.' },
     sub: { name: 'Front dial', where: 'under your first finger', does: 'Changes the <b>aperture</b> in M and A. Nikon calls it the sub-command dial.', when: 'f/2.8 for one speaker, f/5.6 for three rows of people.' },
-    mode: { name: 'Mode dial', where: 'on top, right of the viewfinder', does: '<b>M</b>: you set shutter and aperture. <b>A</b>: you set aperture. <b>S</b>: you set shutter. <b>AUTO</b>: the camera decides nearly everything. <b>U1 to U3</b>: settings your team has saved.', when: 'M for anything in the hall, so every picture matches. A for trips.' },
+    mode: { name: 'Mode dial', where: 'on top, right of the viewfinder', does: 'Chooses who decides. <b>M</b>: you set shutter and aperture. <b>A</b>: you set aperture. <b>S</b>: you set shutter. <b>P</b>: the camera sets both. <b>AUTO</b>: the camera decides nearly everything. <b>U1 to U3</b>: settings your team has saved.', when: 'M for anything in the hall, so every picture matches. A for trips.' },
     iso: { name: 'ISO button', where: 'on top, just behind the shutter button', does: 'Hold it and turn the <b>back dial</b> for the number. Hold it and turn the <b>front dial</b> for Auto ISO on or off.', when: 'Every time you move between the field and the hall.' },
     shutter: { name: 'Shutter button', where: 'on top of the grip', does: 'Half-press to focus and wake the camera. Press fully to take the picture.', when: 'Half-press before the moment, so the picture is taken without delay.' },
     power: { name: 'Power switch', where: 'the collar around the shutter button', does: 'Turns the camera on and off.', when: 'Off before you change a lens, a battery or a card.' },
@@ -91,41 +91,49 @@
   const JOBS = [
     { id: 'sports', title: 'Sports day', lens: '70-180', mm: 135, scene: ['sports', 110, { m: 2 }], lux: 6,
       brief: 'You are beside the track. The camera is fresh from the cupboard, on AUTO.', after: null,
+      why: 'You set 1/1000 and f/2.8, and Auto ISO follows the clouds.', instead: 'S with Auto ISO is the easiest way to start.',
       t: { mode: 'M', s: 0, a: 2, auto: true, focus: 'AF-C', release: 2 },
       other: 'Across the field in daylight, use the 50-400.',
       learn: 'You choose the shutter and aperture, and Auto ISO copes when clouds pass.' },
     { id: 'assembly', title: 'Assembly', lens: '70-180', mm: 135, scene: ['assembly', 135, { m: 2 }], lux: 0,
       brief: 'You are in the side aisle, and the speaker is walking up. The camera is still set for sports day.', after: 'sports',
+      why: 'Stage lights stay the same, and the bright screen can’t fool the camera.', instead: 'U1, if your team has saved it.',
       t: { mode: 'M', s: 3, a: 2, auto: false, iso: 3, wb: 'Colour temperature', k: 4000, focus: 'AF-S', release: 0 },
       other: 'For the whole hall, change to the 35-100 at 35 mm.',
       learn: 'Five settings were wrong for the hall. That’s why you set up before the event starts.' },
     { id: 'campfire', title: 'Camp and campfire', lens: '35-100', mm: 35, scene: ['campfire', 35, { m: 2 }], lux: -4,
       brief: 'You are sitting in the circle. The camera was used in the afternoon sun.', after: 'trips',
+      why: 'The flames would fool the camera into making faces too dark.', instead: 'Keep M. Change only the ISO as the fire grows or dies down.',
       t: { mode: 'M', s: 5, a: 2, auto: false, iso: 5, wb: 'Direct sunlight', focus: 'AF-S' },
       other: 'Focus on the edge of a lit face. In deep dark, autofocus needs something with contrast.',
       learn: 'Fixed white balance keeps the glow, and f/2.8 makes the most of little light.' },
     { id: 'prizes', title: 'Prize giving', lens: '70-180', mm: 85, scene: ['prize', 85, { m: 2 }], lux: 1, level: -1,
       brief: 'The first winner is waiting. The camera was used for the dance just now.', after: 'performances',
+      why: 'Every winner stands in the same light, so every picture should match.', instead: 'Keep M. This is the best event to learn it.',
       t: { mode: 'M', s: 2, a: 3, auto: false, iso: 3, focus: 'AF-S', area: 'Single-point' },
       other: 'If you stand close to the stage, use the 35-100.',
       learn: 'Everything is fixed, so all the winners match. The meter reads −1 because the curtain is dark, and the faces are right.' },
     { id: 'performances', title: 'Performances', lens: '70-180', mm: 85, scene: ['performance', 50, { m: 2 }], lux: 0,
       brief: 'The dancers are in the wings. The camera has just done the group photo.', after: 'groups',
+      why: 'You keep a fast shutter even when the lights drop.', instead: 'U3, if your team has saved it.',
       t: { mode: 'M', s: 1, a: 2, auto: false, iso: 5, wb: 'Direct sunlight', focus: 'AF-C', release: 2 },
       other: 'Near the stage, use the 35-100 to fit everyone in. If dark bands appear in silent mode, the stage lights are flickering. Switch silent mode off if the teacher agrees.',
       learn: 'Fast shutter, wide aperture, high ISO, burst. The white balance stays fixed so coloured lights look coloured.' },
     { id: 'groups', title: 'Group photos', lens: '35-100', mm: 35, scene: ['group', 35, { m: 3 }], lux: 0, tripod: true,
       brief: 'Three rows are ready and the camera is on a tripod. It is still set for the dance.', after: 'performances',
+      why: 'Nobody moves and nor does the light, so you can take care.', instead: 'A at f/5.6 works on a tripod. Check the shutter is 1/60 or faster.',
       t: { mode: 'M', s: 3, a: 4, auto: false, iso: 5, focus: 'AF-S', area: 'Single-point', release: 0 },
       other: 'Put the single focus box on a face in the middle row.',
       learn: 'f/5.6 keeps three rows sharp. Single shots, because you check every face between takes.' },
     { id: 'trips', title: 'Trip photos', lens: '35-100', mm: 35, scene: ['trip', 35, { m: 2, b: 3, v: 2 }], lux: 6,
       brief: 'Your class is in front of the landmark. The camera was last used at the campfire.', after: 'campfire',
+      why: 'Light changes at every corner. You choose f/8 and the camera keeps up.', instead: 'P, for something sudden.',
       t: { mode: 'A', a: 5, auto: true, wb: 'Auto', focus: 'AF-S' },
       other: 'It is your lightest lens, so it suits a full day of walking.',
       learn: 'Light changes all day on a trip, so let the camera choose the shutter speed and ISO.' },
     { id: 'activities', title: 'Hands-on', lens: '35-100', mm: 35, scene: ['table', 35, { m: 2, e: 1 }], lux: 1,
       brief: 'You kneel at table height. The camera is still set for sports day.', after: 'sports',
+      why: '1/125 keeps hands sharp, and Auto ISO copes with the window light.', instead: 'A at f/4, with a minimum shutter speed of 1/125.',
       t: { mode: 'M', s: 3, a: 3, auto: true, focus: 'AF-S', release: 0 },
       other: 'At 35 mm this lens focuses from 22 cm, close enough for hands and tools.',
       learn: '1/125 for busy hands, f/4 for a face and the work in front of it.' }
@@ -193,6 +201,55 @@
     { title: 'With my eyes closed', items: ['My thumb finds the back dial, my finger finds the front dial', 'I can find ISO', 'I can tell Fn1 from Fn2', 'I can find the joystick without touching anything else', 'I can zoom each lens the right way, and I know which lens has its rings swapped'] }
   ];
 
+  // The mode dial. `sets` is who chooses the shutter speed, aperture and ISO.
+  const MODES = {
+    AUTO: { name: 'AUTO', line: 'The camera decides nearly everything', sets: ['Camera', 'Camera', 'Camera'],
+      use: 'When you hand the camera to someone who has never used it, so they can take a picture of you with the group.',
+      careful: 'It also takes over white balance and other settings, and it doesn’t know what matters in your picture. Dancers blur and back rows go soft. Don’t cover an event on AUTO.' },
+    P: { name: 'P, programmed auto', line: 'The camera sets shutter and aperture. You can change the rest', sets: ['Camera', 'Camera', 'You, or Auto ISO'],
+      use: 'When something happens right now and you have no time to set up: a surprise cake, a guest arriving early. Turn the back dial to shift to a faster shutter speed or a wider aperture.',
+      careful: 'It is for the first three pictures. Once you have them, move to A, S or M.' },
+    S: { name: 'S, shutter priority', line: 'You set the shutter speed. The camera sets the aperture', sets: ['You', 'Camera', 'You, or Auto ISO'],
+      use: 'When movement matters most and the light keeps changing: sports day with passing clouds at 1/1000, or following a runner at 1/60.',
+      careful: 'In a dark hall the lens can’t open any wider, so the picture comes out dark. Switch on Auto ISO, or use M.' },
+    A: { name: 'A, aperture priority', line: 'You set the aperture. The camera sets the shutter speed', sets: ['Camera', 'You', 'You, or Auto ISO'],
+      use: 'When people are fairly still and the light keeps changing: trips, outdoor groups, hands-on activities by a window. f/2.8 for one person, f/5.6 to f/8 for a group.',
+      careful: 'Watch the shutter speed. In the shade it can drop to 1/30 and blur everyone. Use Auto ISO, and set its minimum shutter speed to 1/125 in the photo shooting menu, under ISO sensitivity settings.' },
+    M: { name: 'M, manual', line: 'You set shutter and aperture, and nothing changes unless you change it', sets: ['You', 'You', 'You, or Auto ISO'],
+      use: 'When the light stays the same: assembly, prize giving, performances, group photos in the hall. A dark curtain or a bright screen can’t fool it, so all your pictures match.',
+      careful: 'It stays the same when you move, too. From the hall to the field, set it again. With Auto ISO on, the camera can still change the brightness.' },
+    U1: { name: 'U1', line: 'Your team’s saved setup. We suggest assembly', sets: ['Saved', 'Saved', 'Saved'], job: 'assembly' },
+    U2: { name: 'U2', line: 'Your team’s saved setup. We suggest sports day', sets: ['Saved', 'Saved', 'Saved'], job: 'sports' },
+    U3: { name: 'U3', line: 'Your team’s saved setup. We suggest performances', sets: ['Saved', 'Saved', 'Saved'], job: 'performances' }
+  };
+
+  const MODE_QUIZ = [
+    { q: 'Prize giving. A hundred winners, the same spotlight, and a dark curtain behind.', a: [
+      ['M', 'The light never changes, so your settings shouldn’t either. The curtain can’t fool the camera, and all hundred pictures match.'],
+      ['A', 'The camera would see the dark curtain and make faces too bright, differently each time.'], ['P', 'The camera would choose again for every winner.']] },
+    { q: 'A class trip. Sun, shade, a museum, then sun again. People are mostly standing still.', a: [
+      ['A', 'You choose f/8 for the group or f/2.8 for one person, and the camera keeps up with the light. Keep an eye on the shutter speed.'],
+      ['M', 'You would have to reset it at every corner, and one day you’ll forget.'], ['AUTO', 'It also takes away your aperture, so you can’t choose what is sharp.']] },
+    { q: 'You want runners with streaks behind them, following them at 1/60. Clouds come and go.', a: [
+      ['S', 'The shutter speed makes this picture, so you hold on to that and let the camera do the rest.'],
+      ['A', 'The camera would choose a fast shutter in the sun, and the streaks would disappear.'], ['P', 'It tries to avoid blur, and this time you want some.']] },
+    { q: 'Your friend’s mother offers to take a picture of the whole photo team with your camera.', a: [
+      ['AUTO', 'This is what it’s for. She only has to press the button. Turn it back when you get the camera.'],
+      ['M', 'It works if the light is the same, but she can’t fix it if it isn’t.'], ['S', 'She would have to understand shutter speeds first.']] },
+    { q: 'You walk past the canteen. The principal is serving noodles, and your camera is still set for the dark hall.', a: [
+      ['P', 'Turn to P, shoot, and the exposure is close enough. With three good ones on the card, set up properly.'],
+      ['M', 'By the time you have set it, the noodles are gone.'], ['U3', 'That is your performance setup, made for the dark. Outdoors it would be far too bright.']] },
+    { q: 'Your team saved the assembly setup on U1 last term. You have two minutes before the speech.', a: [
+      ['U1', 'One turn and you’re nearly ready. Take a test shot, because the lights may have changed since last term.'],
+      ['AUTO', 'You would give up a setup your team has already worked out.'], ['P', 'It would work, but your pictures won’t match and the shutter may be too slow.']] },
+    { q: 'You turn the dial to U2 on a camera that has just been reset. What do you have?', a: [
+      ['Something like P', 'U1 to U3 are empty until somebody saves settings there. An empty one works in P, so check the screen before you trust it.'],
+      ['The sports setup', 'Only if somebody saved it on this camera. Each camera has its own.'], ['Nothing, the camera won’t shoot', 'It shoots, which is why it’s easy to miss.']] },
+    { q: 'Dancers on stage. The show lights change colour and brightness with every song.', a: [
+      ['M', 'Keep 1/500 and f/2.8, and adjust the ISO between songs. The dark moments should look dark, and the leaps are always sharp.'],
+      ['A', 'When the lights drop, the shutter slows down and the leap is a blur.'], ['AUTO', 'It tries to make every scene equally bright, and may choose a shutter that is too slow.']] }
+  ];
+
   /* ---------- "On your Nikon" beside the lessons: one line for each ring a step uses ---------- */
   const RING_HELP = {
     s: 'Shutter speed: turn the <b>back dial</b> with your thumb, in M or S.',
@@ -206,5 +263,5 @@
     m: 'Moments: hold the <b>release mode button</b>, top left on the back, and turn the back dial to a burst or to single.'
   };
 
-  window.PhotoGear = { CONTROLS: CONTROLS, DRILL: DRILL, LENSES: LENSES, JOBS: JOBS, LENS_QUIZ: LENS_QUIZ, FIXES: FIXES, CHECKS: CHECKS, RING_HELP: RING_HELP };
+  window.PhotoGear = { MODES: MODES, MODE_QUIZ: MODE_QUIZ, CONTROLS: CONTROLS, DRILL: DRILL, LENSES: LENSES, JOBS: JOBS, LENS_QUIZ: LENS_QUIZ, FIXES: FIXES, CHECKS: CHECKS, RING_HELP: RING_HELP };
 })();

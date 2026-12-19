@@ -363,7 +363,7 @@
     }
     $('card-body').innerHTML = '<h2>' + lesson.title + '</h2><div class="card-parts">' + part('Before you go', c.before.concat('Check the school’s list of students who must not appear in photos')) +
       part(talk ? 'How to stand and speak' : 'Starting settings', c.settings) + part(talk ? 'The order' : 'Photos to get', c.shots) +
-      part('What to say', c.say) + (job ? part('On your Nikon', ['Lens: ' + PhotoGear.LENSES[job.lens].short + '. ' + job.other,
+      part('What to say', c.say) + (job ? part('On your Nikon', ['Mode dial: ' + job.t.mode + '. ' + job.instead, 'Lens: ' + PhotoGear.LENSES[job.lens].short + '. ' + job.other,
         'Back dial: shutter. Front dial: aperture', 'Hold ISO, Fn1 (white balance) or Fn2 (focus), then turn a dial', 'Hold the release mode button, back left, for single or burst']) : '') + '</div>';
     $('card').showModal();
   }
@@ -379,7 +379,7 @@
       .filter(function (t, n, all) { return t && all.indexOf(t) === n; });
     $('kit').hidden = !lines.length;
     $('kit').innerHTML = '<h3>On your Nikon</h3>' + lines.map(function (t) { return '<p>' + t + '</p>'; }).join('') +
-      (job ? '<p>Lens: <b>' + LENSES[job.lens].short + '</b>. ' + job.other + '</p><a href="kit.html#set-' + job.id + '">Practise setting the camera for this</a>' : '<a href="kit.html">Find these on the camera</a>');
+      (job ? '<p>Mode: <b>' + job.t.mode + '</b>. ' + job.why + ' <a href="kit.html#mode">Which mode?</a></p><p>Lens: <b>' + LENSES[job.lens].short + '</b>. ' + job.other + '</p><a href="kit.html#set-' + job.id + '">Practise setting the camera for this</a>' : '<a href="kit.html">Find these on the camera</a>');
   }
 
   function open(first) {

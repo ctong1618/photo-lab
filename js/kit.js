@@ -3,14 +3,14 @@
 (function () {
   'use strict';
 
-  const { CONTROLS, DRILL, LENSES, JOBS, LENS_QUIZ, FIXES, CHECKS } = PhotoGear;
+  const { MODES, MODE_QUIZ, CONTROLS, DRILL, LENSES, JOBS, LENS_QUIZ, FIXES, CHECKS } = PhotoGear;
   const { el, read, write } = PhotoPage;
   const $ = function (id) { return document.getElementById(id); };
   const APERTURES = ['1.4', '2', '2.8', '4', '5.6', '8', '11', '16'];
   const SHUTTERS = ['1000', '500', '250', '125', '60', '30', '15', '8', '4', '2'];
   const ISOS = [100, 200, 400, 800, 1600, 3200, 6400, 12800];
 
-  const saved = Object.assign({ find: 0, set: [], lens: 0, fix: 0, times: {}, checks: [] }, read('photo-lab-kit', {}));
+  const saved = Object.assign({ find: 0, mode: 0, set: [], lens: 0, fix: 0, times: {}, checks: [] }, read('photo-lab-kit', {}));
   function save() { write('photo-lab-kit', saved); }
 
   function html(tag, text, cls) { return el(tag, { class: cls || '', innerHTML: text }); }
@@ -145,7 +145,7 @@
       : cam.wb === 'Colour temperature' ? Object.assign(step('k', KELVIN, 'Colour temperature'), { say: function (v) { return v + ' K'; } }) : 'Nothing to change here. Choose colour temperature with the back dial first.';
     if (held === 'fn2') return front ? step('area', AREA, 'Focus area') : step('focus', FOCUS, 'Focus mode');
     if (held === 'release') return front ? 'The front dial sets the burst speed on the real camera. Use the back dial here.' : marks('release', 0, 4, 'Release mode', function (v) { return RELEASE[v]; });
-    if (cam.mode[0] === 'U') return cam.mode + ' is empty until your team saves settings there. Turn the mode dial to M.';
+    if (cam.mode[0] === 'U') return cam.mode + ' is empty here, so it works like P. Turn the mode dial to the mode you need.';
     if (front) return 'AM'.includes(cam.mode) ? marks('a', 2, 7, 'Aperture', function (v) { return 'f/' + APERTURES[v]; }) : 'In ' + cam.mode + ' the camera chooses the aperture.';
     return 'SM'.includes(cam.mode) ? marks('s', 0, 8, 'Shutter speed', function (v) { return '1/' + SHUTTERS[v]; }) : 'In ' + cam.mode + ' the camera chooses the shutter speed.';
   }
@@ -289,7 +289,7 @@
             el('div', {}, [el('p', {}, 'Mode dial'), modes]), el('div', {}, [el('p', {}, 'Hold a button (press again to let go)'), holds]),
             el('div', { class: 'wheels' }, [wheel('Front dial', true), wheel('Back dial', false)])
           ]), status]),
-        el('div', { class: 'task' }, [el('h3', {}, job.title), el('p', {}, job.brief), el('p', { class: 'fit' }, [el('b', {}, 'Lens: '), L.short + ' at about ' + job.mm + ' mm. ' + job.other]), list, end])
+        el('div', { class: 'task' }, [el('h3', {}, job.title), el('p', {}, job.brief), el('p', { class: 'fit' }, [el('b', {}, 'Why ' + job.t.mode + ': '), job.why]), el('p', { class: 'fit' }, [el('b', {}, 'Lens: '), L.short + ' at about ' + job.mm + ' mm. ' + job.other]), list, end])
       ]),
       el('p', { class: 'left below' }, 'You can press the buttons on these drawings too. Pressing a dial turns it one step.'), cameras,
       el('p', { class: 'left' }, 'Here one step is a whole stop. The real camera moves in thirds, so you need three clicks for each step. Lists may be in a different order on the camera.')
@@ -386,6 +386,73 @@
     fit();
   }
 
+  /* ---------- choose a mode ---------- */
+  function settingsOf(job) { return goalsOf(job).slice(1).map(function (g) { return g.text; }).join('. ') + '.'; }
+
+  function modes() {
+    let mode = 'M';
+    const names = Object.keys(MODES), drawing = el('div', { class: 'dial-view', innerHTML: PhotoCamera.top() }), told = el('div', { class: 'told', role: 'status' });
+    const keys = el('div', { class: 'keys', role: 'group', 'aria-label': 'Mode dial' }, names.map(function (m) {
+      return el('button', { type: 'button', onclick: function () { pick(m); } }, m);
+    }));
+    function pick(m) {
+      mode = m;
+      const k = MODES[m], job = k.job && JOBS.find(function (j) { return j.id === k.job; });
+      drawing.querySelector('.k-turn').style.transform = 'rotate(' + PhotoCamera.MODES.indexOf(m) * 45 + 'deg)';
+      mark(drawing, ['mode'], 'tip');
+      keys.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === m)); });
+      told.replaceChildren(el('h3', {}, k.name), el('p', {}, k.line + '.'),
+        el('div', { class: 'who' }, ['Shutter speed', 'Aperture', 'ISO'].map(function (n, i) { return el('span', { class: k.sets[i][0] === 'Y' ? 'you' : '' }, [el('small', {}, n), k.sets[i]]); })),
+        html('p', job ? '<b>Save this:</b> Mode ' + job.t.mode + '. ' + settingsOf(job) : '<b>Use it:</b> ' + k.use),
+        html('p', job ? '<b>Be careful:</b> Empty until somebody saves settings here, and an empty one works like P. Each camera has its own. Always take a test shot.' : '<b>Be careful:</b> ' + k.careful));
+    }
+    onPress(drawing, function (c) { if (c === 'mode') pick(PhotoCamera.MODES[(PhotoCamera.MODES.indexOf(mode) + 1) % 8]); });
+
+    const box = el('div', { class: 'told quiz' });
+    function start() {
+      quiz(box, shuffle(MODE_QUIZ).map(function (f) {
+        return { q: f.q, options: shuffle(f.a.map(function (a, n) { return { text: a[0], good: n === 0, why: a[1] }; })) };
+      }), 0, 0, function (right) {
+        saved.mode = Math.max(saved.mode, right); save();
+        box.replaceChildren(el('p', { class: 'ask' }, right + ' of ' + MODE_QUIZ.length + ' at the first try'),
+          el('p', {}, right === MODE_QUIZ.length ? 'You know who should decide: you or the camera. Now set the whole camera.' : 'Come back to one question: will the light change while I shoot?'),
+          el('a', { class: 'big', href: '#set' }, 'Set the camera'), ' ', go('Try again', start, true));
+      });
+    }
+    start();
+    function order(title, text) { return el('li', {}, [el('b', {}, title + ' '), text]); }
+    $('mode').replaceChildren(
+      el('h2', {}, 'Choose a mode'),
+      el('p', { class: 'lead' }, 'The mode dial answers one question: who decides, you or the camera? No mode is for professionals and no mode is cheating. Pick the one that suits the light and the action.'),
+      el('div', { class: 'bench' }, [el('div', {}, [drawing, keys]), told]),
+      el('h2', {}, 'Not sure? Ask in this order'),
+      el('ol', { class: 'order' }, [
+        order('Has the team saved a setup for this event?', 'Use U1, U2 or U3, then take a test shot.'),
+        order('Will the light stay the same?', 'Use M. Most events in the hall are like this.'),
+        order('Light changing, people moving fast?', 'Use S with Auto ISO. When you are used to that, use M with Auto ISO, so you can keep f/2.8 too.'),
+        order('Light changing, people fairly still?', 'Use A with Auto ISO.'),
+        order('No time to think?', 'Use P, get the picture, then go back to the top of this list.')
+      ]),
+      html('p', '<b>New to the camera?</b> Learn A first, on a trip or in class. Then S at sports day. Then M at assembly, where nothing changes and you have time.'),
+      el('h2', {}, 'For each assignment'),
+      el('div', { class: 'scroll', tabIndex: 0, role: 'region', 'aria-label': 'Modes for each assignment' }, el('table', { class: 'plain-table' }, [
+        el('thead', {}, el('tr', {}, ['Assignment', 'Mode', 'Why', 'Also'].map(function (t) { return el('th', {}, t); }))),
+        el('tbody', {}, JOBS.map(function (j) { return el('tr', {}, [el('td', {}, el('a', { href: '#set-' + j.id }, j.title)), el('td', { class: 'big-mode' }, j.t.mode), el('td', {}, j.why), el('td', {}, j.instead)]); }))
+      ])),
+      el('h2', {}, 'Save U1, U2 and U3'),
+      el('p', {}, 'One person, a team leader or a teacher, should do this on every club camera, so U1 means the same thing on all of them. Write it on a label in the camera bag.'),
+      el('ol', { class: 'order' }, [
+        html('li', 'Set the camera completely for the event: mode, shutter, aperture, ISO, white balance, focus and burst.'),
+        html('li', 'Take a test shot in the real place, in the real light.'),
+        html('li', 'Press MENU and open the setup menu. Choose <b>Save user settings</b>, then <b>Save to U1</b>, then <b>Save settings</b>.'),
+        html('li', 'Turn the dial to another mode, then to U1. Check that everything came back.')
+      ]),
+      el('p', {}, 'You can still change settings while you are on U1. The saved version stays as it was until somebody saves again.'),
+      el('h2', {}, 'Which mode would you use?'), box
+    );
+    pick('M');
+  }
+
   /* ---------- fix a problem ---------- */
   function fixes() {
     const box = el('div', { class: 'told quiz' });
@@ -451,8 +518,7 @@
       el('p', {}, 'Tick a line when your partner has seen you do it.'),
       el('div', { class: 'planned' }, groups),
       el('h2', { class: 'minor' }, 'Save the team’s settings'),
-      el('p', {}, 'A team leader can store three setups on the mode dial, so everyone starts from the same place. We suggest U1 for assembly, U2 for sports day and U3 for performances.'),
-      html('p', 'Set the camera first, then press MENU and go to the setup menu: <b>Save user settings</b>, <b>Save to U1</b>, <b>Save settings</b>. Turn the mode dial to U1 to use it. Still take a test shot, because every hall is different.'),
+      html('p', 'A team leader can store three setups on the mode dial, so everyone starts from the same place. <a href="#mode">See what to save and how</a>.'),
       go('Print the kit card', function () { window.print(); }), el('span', { class: 'left' }, 'One page for the camera bag.')
     );
   }
@@ -470,6 +536,7 @@
         return [j.title, j.lens, t.mode, t.s === undefined ? 'camera' : '1/' + SHUTTERS[t.s], 'f/' + APERTURES[t.a], t.auto ? 'Auto' : ISOS[t.iso], t.focus,
           [t.release ? 'burst' : '', t.k ? 'WB ' + t.k + ' K' : t.wb && t.wb !== 'Auto' ? 'WB ' + t.wb.toLowerCase() : '', j.tripod ? 'tripod' : '', t.area && !j.tripod ? 'one focus box on a face' : ''].filter(Boolean).join(', ')];
       })),
+      el('p', {}, [el('b', {}, 'Mode dial: '), 'Same light: M. Light changing: S for action, A for people who are still. No time: P. U1 ______________  U2 ______________  U3 ______________']),
       el('p', {}, 'These are starting points. Take a test shot, zoom in on the eyes, then adjust the ISO.'),
       table(['Lens', 'For', 'Remember'], Object.keys(LENSES).map(function (k) {
         return [LENSES[k].name, LENSES[k].job, { '35-100': 'Zoom ring is next to the camera', '70-180': 'Zoom ring at the front. Lock it at 70 to carry', '50-400': 'Zoom ring at the front. About f/6.3 from 150 mm up. Check the AF/MF switch' }[k]];
@@ -479,10 +546,10 @@
   }
 
   /* ---------- tabs ---------- */
-  const PAGES = { find: find, set: setup, lens: lenses, fix: fixes, check: check };
+  const PAGES = { find: find, mode: modes, set: setup, lens: lenses, fix: fixes, check: check };
   const open = {};
   function route(first) {
-    const m = location.hash.match(/^#(find|set|lens|fix|check)(?:-([a-z]+))?$/), page = m ? m[1] : 'find', job = m && m[2];
+    const m = location.hash.match(/^#(find|mode|set|lens|fix|check)(?:-([a-z]+))?$/), page = m ? m[1] : 'find', job = m && m[2];
     Object.keys(PAGES).forEach(function (p) { $(p).hidden = p !== page; });
     document.querySelectorAll('.tabs a').forEach(function (a) {
       if (a.hash === '#' + page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
