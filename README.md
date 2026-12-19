@@ -3,9 +3,7 @@
 Training for the school photo team. Open `index.html` in a browser; there is nothing to install.
 
 **Start here** (`start.html`) is a one-page welcome: what Photo Lab is for and where it leads.
-`index.html` opens it unless the address names a lesson. **Practise** (`practise.html`) takes a new
-member through six stages (Play, Notice, Reflex, Belong, Own it, Feel it) and holds the reflex game.
-The lessons below are help for when they need it, not a course to finish.
+`index.html` opens it unless the address names a lesson. `practise.html` only sends old links there.
 
 The lessons are **Assignments** (the kinds of photos the school needs) and **Camera skills**, which
 explain why the settings work.
@@ -33,8 +31,7 @@ problems, then repeat it on the real camera. It assumes the camera's buttons are
 - `js/gear.js`: facts about the camera and lenses, and all the questions in Know your kit.
 - `js/kit.js`, `js/camera.js`, `kit.css`: the Know your kit page and its drawings.
 - `js/start.js`, `start.css`: the one-page welcome.
-- `js/practise.js`, `practise.css`: the six stages and the reflex game.
-- `js/page.js`: small helpers shared by the practise, planner and kit pages.
+- `js/page.js`: small helpers shared by the planner and kit pages.
 - `js/scene.js`: takes the simulated photo (blur, motion, exposure, noise).
 - `js/light.js`: the sun, sky and gnome in the light lesson.
 - `js/frame.js`: framing, the sideways step and the path in the composition lesson.
