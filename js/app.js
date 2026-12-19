@@ -19,7 +19,10 @@
     e: { name: 'Camera height', values: ['Standing', 'Table height', 'From above'], say: plain, pitch: 116 },
     u: { name: 'The table', values: ['Cluttered', 'Tidied'], say: plain, pitch: 110 },
     n: { name: 'Camera measures', values: ['Whole picture', 'The face'], say: plain, pitch: 122 },
-    j: { name: 'Focus box', values: ['Between them', 'On a face'], say: plain, pitch: 122 },
+    j: {
+      get name() { return lesson.focusModes ? 'Focus mode' : 'Focus box'; },
+      get values() { return lesson.focusModes || ['Between them', 'On a face']; }, say: plain, pitch: 122
+    },
     l: { name: 'Stage light', values: ['White', 'Red', 'Blue', 'From behind'], say: plain, pitch: 112 },
     o: { name: 'Focus on', values: ['Front row', 'Middle', 'Back row'], say: plain, pitch: 92 },
     f: { name: 'Focal length', values: FOCALS.map(String), say: function (v) { return v + ' mm'; } },
@@ -133,14 +136,14 @@
     const fooled = state.t !== 1 || !!(lesson.venue && PhotoVenues.VENUES[lesson.venue].bias);
     const words = fooled ? 'meter reads ' + signed(off) : off === 0 ? 'level exposure' : Math.abs(off) + (Math.abs(off) === 1 ? ' stop' : ' stops') + (off > 0 ? ' too bright' : ' too dark');
     m.setAttribute('aria-label', 'Light meter: ' + words);
-    const subject = lesson.venue ? lesson.title + ' (' + lesson.place + (lesson.moments ? ', ' + RINGS.m.values[state.m].toLowerCase() : '') + ')'
+    const subject = lesson.venue ? lesson.title + ' (' + flag('place') + (lesson.moments ? ', ' + RINGS.m.values[state.m].toLowerCase() : '') + ')'
       : 'a ' + (lesson.light ? 'garden gnome in daylight' : 'pinwheel on a street at dusk');
     $('photo').setAttribute('aria-label', 'Simulated photo of ' + subject + ', taken with a ' +
       FOCALS[state.f] + ' mm lens' + (lesson.venue ? '' : ' from ' + RINGS.d.values[state.d]) +
       (visible().includes('p') ? ', focused at ' + RINGS.p.values[state.p] + ',' : '') + ' at f/' + APERTURES[state.a] +
       ', 1/' + SHUTTERS[state.s] + ' second, ISO ' + ISOS[state.i] + ': ' + words);
     $('conditions').textContent = [off === 0 && !fooled ? 'Exposure level' : words.charAt(0).toUpperCase() + words.slice(1)].concat(
-      lesson.venue ? [lesson.place].concat(flag('handheld') ? 'handheld' : [])
+      lesson.venue ? [flag('place')].concat(flag('handheld') ? 'handheld' : [])
         : [flag('windy') ? 'windy' : 'no wind', flag('handheld') ? 'handheld' : 'on a tripod']
     ).concat(['a', 's', 'i'].filter(function (r) { return !visible().includes(r); }).map(function (r) {
       return r === 's' ? RINGS.s.values[state.s] : RINGS[r].say(RINGS[r].values[state[r]]);
@@ -382,7 +385,7 @@
   function drawKit() {
     const { JOBS, LENSES, RING_HELP } = PhotoGear;
     const job = JOBS.find(function (j) { return j.id === lesson.id; });
-    const lines = step.use.map(function (r) { return RING_HELP[r]; })
+    const lines = step.use.map(function (r) { return RING_HELP[r === 'j' && lesson.focusModes ? 'af' : r]; })
       .filter(function (t, n, all) { return t && all.indexOf(t) === n; });
     $('kit').hidden = !lines.length;
     $('kit').innerHTML = '<h3>On your Nikon</h3>' + lines.map(function (t) { return '<p>' + t + '</p>'; }).join('') +

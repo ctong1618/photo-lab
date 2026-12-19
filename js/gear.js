@@ -167,6 +167,12 @@
   ];
 
   const FIXES = [
+    { q: 'Sports day. The crowd behind is sharp, and every runner coming towards you is soft. You are on AF-S at 1/1000.', a: [
+      ['Change to AF-C and keep the button half-pressed', 'Hold Fn2 and turn the back dial. AF-S focuses once and stops. AF-C keeps following the runner until you take the picture.'],
+      ['Use an even faster shutter', '1/1000 already freezes a runner. The focus is in the wrong place.'], ['Focus on the crowd, then zoom in', 'The crowd is sharp already. You need the focus on the runner.']] },
+    { q: 'Clouds keep passing on sports day. Some pictures are bright and some are dark. You are on M with ISO 100.', a: [
+      ['Switch on Auto ISO', 'Hold the ISO button and turn the front dial. You keep 1/1000 and f/2.8, and the camera copes with the clouds.'],
+      ['Change the shutter for every cloud', 'You’d be looking at dials during the race, and at 1/250 the runners blur.'], ['Wait for the sky to clear', 'The race won’t wait.']] },
     { q: 'A class photo in front of open doors on a sunny day. The garden looks lovely and every face is dark.', a: [
       ['Turn the group round, so the doors are behind you', 'Now the daylight falls on their faces. If they can’t move, raise the ISO until the faces look right and let the garden turn white.'],
       ['Trust the meter', 'It averages the whole picture, and the bright garden fools it.'], ['Use a faster shutter', 'That lets in less light, so the faces get darker.']] },
@@ -280,6 +286,7 @@
     f: 'Zoom: the ring at the <b>front</b> of the 70-180 and 50-400, but the ring next to the camera on the <b>35-100</b>.',
     o: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
     p: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
+    af: 'Focus mode: hold <b>Fn2</b> and turn the back dial to AF-C. Then keep the shutter button half-pressed while the runner comes.',
     j: 'Focus box: hold <b>Fn2</b> and turn the front dial to single-point, then move the box onto a face with the small joystick.',
     n: 'Measuring the face: on M, change the ISO yourself. In A, S or P, choose <b>Spot</b> under Metering in the photo shooting menu. It measures at the focus box, so use single-point, not auto-area. Go back to Matrix afterwards.',
     q: 'Following: hold <b>Fn2</b> and turn the back dial to AF-C. In the photo shooting menu, set vibration reduction to Sport.',

@@ -134,6 +134,18 @@
     };
   }
 
+  function moved(paint, x, y, size) { // the same drawing, smaller or further along
+    return function (g) { g.save(); g.translate(x, y); g.scale(size, size); paint(g); g.restore(); };
+  }
+  function inFront(g) { // somebody at the rope, holding up a phone
+    const c = '#2b2d33';
+    g.strokeStyle = '#e8b98e'; g.lineWidth = 46; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(710, 560); g.lineTo(640, 250); g.stroke();
+    g.beginPath(); g.roundRect(566, 150, 150, 92, 12); g.fillStyle = '#17181b'; g.fill();
+    g.fillStyle = c; g.beginPath(); g.ellipse(500, 270, 96, 116, 0, 0, 7); g.fill();
+    g.fillStyle = '#5b7f94'; g.beginPath(); g.roundRect(310, 375, 390, 420, 90); g.fill();
+  }
+
   /* ---------- assembly ---------- */
 
   function assemblyStage(g) {
@@ -853,16 +865,21 @@
 
   const VENUES = {
     sports: {
-      lens: 85, focus: 8, aim: [0.5, 1 / 3],
+      lens: 85, aim: [0.5, 1 / 3],
+      focusAt: function (st) { return st.j === 0 ? 14 : 8; }, // AF-S stays where the runner was
+      viewAt: function (act, m) { return act === 'faults' && m === 1 ? [0.52, 0.24, 0.62] : null; }, // framed too tight
       layers: function (st) {
-        const follow = st.q === 1 && st.m !== 3;
+        const fault = st.act === 'faults' ? ['small', 'feet', 'half', 'front'][st.m] : st.mood === 'missed' ? 'half' : '';
+        const m = st.mood === 'cheer' ? 3 : fault ? 2 : st.m, back = st.t === 0; // sun behind the runners: faces two stops darker
+        const run = fault === 'small' ? moved(runners(m), 330, 300, 0.42) : fault === 'half' ? moved(runners(1), 465, 0, 1) : runners(m);
+        const follow = st.q === 1 && m !== 3;
         // following the runner swings the camera, so everything else sweeps past
         function seen(at, own) { return follow ? own - 6 * at / 8 : own; }
         return [
           { key: 'far', at: 60, paint: sportsFar, speed: seen(60, 0) },
-          { key: 'crowd', at: 16, paint: sportsCrowd, speed: seen(16, 0.2) },
-          { key: 'run' + st.m, at: 8, paint: runners(st.m), speed: st.m === 3 ? 0.6 : follow ? 0.35 : 6 }
-        ];
+          { key: 'crowd', at: 16, paint: sportsCrowd, speed: seen(16, 0.2), tint: back ? [0.6, 0.58, 0.54] : undefined },
+          { key: 'run' + m + fault, at: 8, paint: run, speed: m === 3 ? 0.6 : follow ? 0.35 : 6, tint: back ? [0.25, 0.25, 0.25] : undefined }
+        ].concat(fault === 'front' ? { key: 'in front', at: 2.5, paint: inFront } : []);
       }
     },
     assembly: {

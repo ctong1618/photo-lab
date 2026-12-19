@@ -15,11 +15,12 @@
  * step.practice true if finishing this step shouldn't mark the assignment as finished
  * set.t         0 switches off the rostrum light at assembly, so the face is two stops darker;
  *               2 puts a spotlight on the dancers, so they are two stops brighter;
- *               0 for a group photo puts bright windows behind the group
+ *               0 for a group photo puts bright windows behind the group, and on sports day the sun behind the runners
  * step.level    meter reading the camera aims for when it adjusts (default 0)
  * step.mood     how the group in front of you is behaving, or 'blocked' or 'glow' at a performance
- * set.j         0 leaves the focus box on the curtain between two people at prize giving
- * step.act      'faults' for things that go wrong at prize giving, a performance or a group photo;
+ * set.j         0 leaves the focus box on the curtain between two people at prize giving, or the camera on AF-S on sports day
+ * focusModes    names for the j ring when it is the focus mode
+ * step.act      'faults' for things that go wrong at prize giving, a performance, a group photo or sports day;
  *               'band' to swap the dancers for a band; step.moments: its own Moment names
  * step.choices  things to say: { say, good, mood, why }
  * step.script   lines to read aloud; step.checks: boxes to tick afterwards
@@ -38,14 +39,14 @@
     {
       id: 'sports', title: 'Sports day', group: 'assignments',
       venue: 'sports', lux: 6, place: 'school field, bright cloud', handheld: true,
-      moments: ['Too early', 'Stride', 'Finish', 'Cheering'],
+      moments: ['Too early', 'Stride', 'Finish', 'Cheering'], focusModes: ['AF-S', 'AF-C'],
       limits: { a: [2, 7], s: [0, 5] },
       rings: ['m', 's', 'a'],
       card: {
-        settings: ['Shutter 1/1000 for running and jumping', 'Aperture f/2.8 to f/4, or the widest you have', 'Auto ISO, or ISO 100 to 400 in daylight', 'Continuous focus and burst mode'],
+        settings: ['Shutter 1/1000 for running and jumping', 'Aperture f/2.8 to f/4, or the widest you have', 'Auto ISO, or ISO 100 to 400 in daylight', 'Continuous focus (AF-C) and burst mode', 'Faces dark? Change sides, or raise the ISO'],
         shots: ['The start, from the side', 'The finish, from just beyond the line', 'Faces: effort, then joy', 'House supporters cheering', 'Teachers and helpers at work', 'One wide view of the whole field'],
-        say: ['“Where is it safe for me to stand?”', '“Well run! Can I get one of you two together?”'],
-        before: ['Stay outside the track and throwing areas', 'Bring a spare battery, an empty card and water']
+        say: ['“Where is it safe for me to stand?”', '“May I squeeze in here for this race?”', '“Well run! Can I get one of you two together?”'],
+        before: ['Stay outside the track and throwing areas', 'Stand at the finish with the sun behind you', 'Photograph a friend running past, then zoom in to check', 'Mark three must-have races on your programme', 'Bring a spare battery, an empty card, water and a cap']
       },
       steps: [
         {
@@ -69,11 +70,46 @@
           diagram: 'curtains', set: { m: 1, a: 6, s: 4, i: 0, q: 0 }, use: ['q', 's'], auto: ['a', 'i'], rings: ['q', 's', 'a']
         },
         {
+          title: 'Sharp crowd, soft runner',
+          body: '<p>The camera is on <b>AF-S</b>. It focused once, when you half-pressed. Then the runner kept moving, so the crowd is sharp and the face you wanted is soft.</p><p>Turn the ring to <b>AF-C</b>. Now the camera keeps focusing for as long as you hold the button halfway down.</p><p><b>So it doesn’t happen:</b> set AF-C before the first race. Half-press early, keep the runner in the box, then press. Zoom in on the first face to check.</p>',
+          set: { m: 2, a: 2, s: 0, i: 0, j: 0, f: 4 }, use: ['j'], rings: ['j', 's', 'a']
+        },
+        {
+          title: 'Bright sun, dark faces',
+          body: '<p>The sun is behind the runners, so the side you can see is in shadow. The camera averages the whole bright field, and every face comes out dark.</p><p>Best fix: <b>go to the other side</b>, so the sun is behind <b>you</b>. Ask a teacher where you can cross safely.</p><p>If you have to stay, turn the ring to <b>The face</b>. The ISO goes up two stops and the background turns very bright. A face people can recognise matters more.</p>',
+          place: 'school field, sun behind the runners', set: { m: 2, a: 2, s: 0, i: 0, t: 0, n: 0 }, use: ['n'], auto: ['i'], rings: ['n', 's', 'i']
+        },
+        {
+          title: 'Four things that spoil the picture',
+          body: '<p>Turn the ring to see each one.</p><ol class="fix-steps"><li><b>Too small.</b> The runner is lost in the field. Zoom in, or move closer to the finish, until the runner fills most of the height.</li><li><b>Feet cut off.</b> Runners stretch and jump. Zoom out a little, and leave space all round.</li><li><b>Half out.</b> You stopped moving when you pressed. Keep turning with the runner, and leave more space <b>in front</b> than behind.</li><li><b>Somebody in front.</b> Parents step up to the rope at the last second. Kneel at the front, or ask early, “May I squeeze in here for this race?”</li></ol>',
+          set: { m: 0, a: 2, s: 0, i: 0 }, use: ['m'], act: 'faults',
+          moments: ['Too small', 'Feet cut off', 'Half out', 'In front']
+        },
+        {
+          title: 'You missed the finish',
+          body: '<p>You pressed too late, and the winner is already leaving your picture. The next race starts in three minutes. What do you do?</p>',
+          mood: 'missed', set: { m: 2, a: 2, s: 0, i: 0 },
+          choices: [
+            { say: '“Excuse me, can you run the last bit again for my photo?”', mood: 'missed', why: 'They’re exhausted, and it would look acted. A finish happens once.' },
+            { say: 'Keep the camera up and follow them. “Well run! Can I get one of you two together?”', mood: 'cheer', good: true, why: 'The best faces come just after the line: relief, hugs, friends running in. You missed one second, and the story is still going on.' },
+            { say: 'Look down at the screen to see what went wrong.', mood: 'missed', why: 'While you’re looking down, the hugs happen. Look at the screen when the runners have gone.' }
+          ]
+        },
+        {
+          title: 'Solve it before the first race',
+          body: '<p>Get there 20 minutes early. Nearly every sports day problem can be solved before anybody runs. Read these aloud:</p>',
+          practice: true, set: { m: 2, a: 2, s: 0, i: 0 },
+          script: ['To the teacher in charge: “Where may I stand, and where must I not go?”', 'To a starter or judge: “Which lane finishes nearest to me, and how long is it between races?”', 'To your partner: “You take the finish. I’ll take the faces and the crowd. We swap after five races.”'],
+          checks: ['I can stand at the finish with the sun behind me, outside the track', 'The camera is on 1/1000, AF-C, burst and Auto ISO', 'I photographed a friend running past, then zoomed in: face sharp, feet in, not too dark', 'I marked three must-have races on my programme', 'I have an empty card, a spare battery, water and a cap', 'Between races the camera stays in the shade, never on the grass'],
+          done: 'Stay outside the track and the throwing areas at all times, even for a great picture. No photo is worth an accident.'
+        },
+        {
           title: 'Your turn: the winning photo',
-          body: '<p>The editor wants one picture for the front page. Choose the moment and the settings.</p>',
-          set: { m: 0, a: 5, s: 3, i: 0 }, use: ['m', 's', 'a'],
+          body: '<p>The editor wants one picture for the front page. Choose the moment and the settings. The camera was used for a portrait, so check the focus mode too.</p>',
+          set: { m: 0, a: 5, s: 3, i: 0, j: 0 }, use: ['m', 'j', 's', 'a'], rings: ['m', 'j', 's', 'a'],
           goals: [
             { text: 'A moment worth printing', ok: function (st) { return st.m >= 2; } },
+            { text: 'AF-C, so the focus follows the runner', ok: function (st) { return st.j === 1; } },
             { text: 'Action frozen at 1/1000', ok: function (st) { return st.s === 0; } },
             { text: 'Soft background, f/4 or wider', ok: function (st) { return st.a <= 3; } },
             level
