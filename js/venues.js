@@ -523,6 +523,22 @@
     [[1.7, 1.05, 0.5], [0.008, 0.006, 0.007]]
   ];
 
+  // Things that go wrong at a performance
+  function nearHeads(g) { // sharp heads in the next row
+    [[270, 520, 62], [455, 535, 58], [640, 512, 66], [790, 530, 60]].forEach(function (b) {
+      ball(g, '#17161a', b[0], b[1], b[2]);
+      fill(g, '#4a4d58', b[0] - 78, b[1] + 46, 156, 160);
+    });
+  }
+  function stripes(g) { // flickering light recorded by the silent shutter
+    for (let y = -40; y < 760; y += 84) fill(g, fade(g, y, y + 46, ['rgba(0,0,0,0)', 'rgba(0,0,0,.62)', 'rgba(0,0,0,0)']), -70, y, 1140, 46);
+  }
+  function brightScreen(g) { // a camera screen at full brightness in a dark hall
+    fill(g, '#17181b', 430, 505, 150, 104);
+    fill(g, '#e9f2ff', 438, 513, 134, 88);
+    fill(g, '#9db4d6', 448, 545, 114, 46);
+  }
+
   /* ---------- trips ---------- */
 
   // An invented old town hall with a clock tower, centred on x.
@@ -863,17 +879,25 @@
       }
     },
     performance: {
-      lens: 50, focus: 8, aim: [0.5, 0.3],
+      lens: 50, aim: [0.5, 0.3],
+      focusAt: function (st) { return st.act === 'faults' && st.m === 2 ? 2.5 : 8; },
+      viewAt: function (act, m) { return act === 'faults' && m === 1 ? [0.5, 0.25, 0.62] : null; }, // framed too tight
       layers: function (st) {
-        const light = STAGE_LIGHTS[st.l], band = st.act === 'band', blocked = st.mood === 'blocked';
+        const fault = st.act === 'faults' ? ['stripes', 'cut', 'heads', 'late'][st.m] : '', m = fault === 'late' ? 1 : fault ? 2 : st.m;
+        const spot = st.t === 2; // a spotlight on the dancers: two stops brighter, with a dark stage behind
+        const light = STAGE_LIGHTS[st.l].map(function (c, n) { return c.map(function (v) { return spot ? v * (n ? 4 : 0.5) : v; }); });
+        const band = st.act === 'band', blocked = st.mood === 'blocked';
         const list = [{ key: 'stage', at: 12, paint: showStage, tint: light[0], spot: [0.5, 0.36, 0.46, 0.45] }];
         if (band) {
           list.push({ key: 'brass' + st.m, at: 9.5, paint: bandRow(st.m, true), tint: light[1], speed: [0.3, 0.15, 0.3][st.m] },
             { key: 'winds' + st.m, at: 8, paint: bandRow(st.m, false), tint: light[1], speed: [0.3, 0.15, 0.3][st.m] },
             { key: 'conductor' + st.m, at: 7.5, paint: conductor(st.m), tint: light[1], speed: [0.1, 0.5, 0.9][st.m] });
         } else {
-          list.push({ key: 'dance' + st.m, at: 8, paint: dancers(st.m), area: FULL.slice(0, 4).concat(2600), tint: light[1], speed: [3, 2.2, 0.25, 0.1][st.m] });
+          list.push({ key: 'dance' + m, at: 8, paint: dancers(m), area: FULL.slice(0, 4).concat(2600), tint: light[1], speed: [3, 2.2, 0.25, 0.1][m] });
         }
+        if (fault === 'stripes') list.push({ key: 'stripes', at: 8, paint: stripes });
+        if (fault === 'heads') list.push({ key: 'near heads', at: 2.5, paint: nearHeads, tint: [0.3, 0.3, 0.34] });
+        if (st.mood === 'glow') list.push({ key: 'screen', at: 4, paint: brightScreen });
         return list.concat({ key: 'heads' + blocked, at: blocked ? 2 : 4, paint: heads(blocked), tint: [0.12, 0.12, 0.14] });
       }
     },

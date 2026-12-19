@@ -167,6 +167,12 @@
   ];
 
   const FIXES = [
+    { q: 'One dancer in a spotlight, on a black stage. Their white costume has no folds or detail. You are on M at ISO 3200.', a: [
+      ['Lower the ISO until the folds appear', 'The spotlight is much brighter than the rest of the stage. Let the stage go dark. Go down one stop at a time, and check the costume.'],
+      ['Open the aperture', 'You would let in more light, and it’s too bright already.'], ['Switch to AUTO', 'It sees a black stage and makes the dancer even brighter.']] },
+    { q: 'At the dance, the heads of the people in front of you are sharp and the dancers are soft.', a: [
+      ['Choose single-point and put the box on a dancer', 'Hold Fn2 and turn the front dial, then use the joystick. On auto-area the camera often picks whatever is nearest.'],
+      ['Raise the ISO', 'That changes the brightness. The focus would still be on the heads.'], ['Zoom in more', 'The dancers get bigger, but they stay soft until the box is on them.']] },
     { q: 'Prize giving. Every winner’s face is soft, but the curtain behind them is sharp.', a: [
       ['Move the focus box onto a face', 'The box was in the gap between the two people, so the camera focused on the curtain. Use single-point, move it with the joystick, then zoom in on the next photo to check.'],
       ['Use a faster shutter', 'That helps when something moves. Here the curtain is sharp, so the focus is in the wrong place.'], ['Stand further back', 'The box would still be in the gap.']] },
@@ -192,7 +198,7 @@
       ['Raise the ISO by about one stop', 'The lens goes from f/4.5 to f/6.3 as you zoom, which is one stop less light. Set your exposure when you are zoomed in, or use Auto ISO.'],
       ['Switch to the AUTO mode', 'It would hide the problem and take away your shutter speed.'], ['Zoom faster', 'The lens loses light at the long end, however fast you turn it.']] },
     { q: 'Silent mode is on at a performance, and your pictures have dark stripes across them.', a: [
-      ['Try 1/100, or ask to switch silent mode off', 'The stage lights flicker, and the silent shutter records it as stripes. Take a test shot under the show lights at rehearsal, not during the show.'],
+      ['Try 1/100, or ask to switch silent mode off', 'The stage lights flicker, and the silent shutter records it as stripes. With silent mode off, you can also switch on Photo flicker reduction in the photo shooting menu. Take a test shot under the show lights at rehearsal, not during the show.'],
       ['Clean the sensor', 'Never touch the sensor. Dust makes spots, not stripes.'], ['Use a bigger memory card', 'The card only stores what the camera saw.']] },
     { q: 'You shoot the winner and the camera takes nine pictures instead of one.', a: [
       ['Hold the release mode button and turn the back dial to Single', 'Somebody used a burst before you. Check this every time you take over a camera.'],
@@ -269,7 +275,7 @@
     o: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
     p: 'Focus: hold <b>Fn2</b> and turn the front dial to single-point, then move the box with the small joystick.',
     j: 'Focus box: hold <b>Fn2</b> and turn the front dial to single-point, then move the box onto a face with the small joystick.',
-    n: 'Measuring the face: on M, raise the ISO yourself. In A, S or P, choose <b>Spot</b> under Metering in the photo shooting menu. It measures at the focus box, so use single-point, not auto-area. Go back to Matrix afterwards.',
+    n: 'Measuring the face: on M, change the ISO yourself. In A, S or P, choose <b>Spot</b> under Metering in the photo shooting menu. It measures at the focus box, so use single-point, not auto-area. Go back to Matrix afterwards.',
     q: 'Following: hold <b>Fn2</b> and turn the back dial to AF-C. In the photo shooting menu, set vibration reduction to Sport.',
     m: 'Moments: hold the <b>release mode button</b>, top left on the back, and turn the back dial to a burst or to single.'
   };

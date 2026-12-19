@@ -81,8 +81,8 @@
   }
 
   function viewOf() {
-    const aim = lesson.venue ? PhotoVenues.VENUES[lesson.venue].aim : [0.5, 1 / 3];
-    return step.view || [aim[0], aim[1], 1];
+    const venue = lesson.venue ? PhotoVenues.VENUES[lesson.venue] : { aim: [0.5, 1 / 3] };
+    return step.view || (venue.viewAt && venue.viewAt(step.act, state.m)) || [venue.aim[0], venue.aim[1], 1];
   }
 
   let raf = 0;
@@ -106,8 +106,8 @@
   function range(r) { return (lesson.limits && lesson.limits[r]) || [0, RINGS[r].values.length - 1]; }
   function clamp(r, v) { return Math.max(range(r)[0], Math.min(range(r)[1], v)); }
 
-  // What the meter says. With the rostrum light off (t: 0) the face is two stops darker than the rest.
-  function reading() { return ev(state) - (state.n && !state.t ? 2 : 0); }
+  // What the meter says. The face can be two stops darker (t: 0) or brighter (t: 2) than the rest.
+  function reading() { return ev(state) + (state.n ? (state.t - 1) * 2 : 0); }
 
   function turn(r, value) {
     value = clamp(r, value);
@@ -130,7 +130,7 @@
     const m = $('meter');
     m.classList.toggle('level', off === 0);
     // the meter isn't right about the faces here, so report what it says and no more
-    const fooled = !state.t || !!(lesson.venue && PhotoVenues.VENUES[lesson.venue].bias);
+    const fooled = state.t !== 1 || !!(lesson.venue && PhotoVenues.VENUES[lesson.venue].bias);
     const words = fooled ? 'meter reads ' + signed(off) : off === 0 ? 'level exposure' : Math.abs(off) + (Math.abs(off) === 1 ? ' stop' : ' stops') + (off > 0 ? ' too bright' : ' too dark');
     m.setAttribute('aria-label', 'Light meter: ' + words);
     const subject = lesson.venue ? lesson.title + ' (' + lesson.place + (lesson.moments ? ', ' + RINGS.m.values[state.m].toLowerCase() : '') + ')'

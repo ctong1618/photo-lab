@@ -2,8 +2,12 @@
 
 Training for the school photo team. Open `index.html` in a browser; there is nothing to install.
 
-Students start with **Assignments** (the kinds of photos the school needs) and use
-**Camera skills** to understand why the settings work.
+**Start here** (`start.html`) is the front door, and `index.html` opens it unless the address names a
+lesson. It takes a new member through six stages: Play, Notice, Reflex, Belong, Own it, Feel it. The
+lessons below are help for when they need it, not a course to finish.
+
+The lessons are **Assignments** (the kinds of photos the school needs) and **Camera skills**, which
+explain why the settings work.
 
 Before a real event, students use **Plan an event** (`plan.html`). They practise on a sample
 event, then turn the real programme into a picture shot list to print. Plans are saved only in
@@ -27,7 +31,8 @@ problems, then repeat it on the real camera. It assumes the camera's buttons are
 - `js/plan.js`, `plan.css`: the planner page.
 - `js/gear.js`: facts about the camera and lenses, and all the questions in Know your kit.
 - `js/kit.js`, `js/camera.js`, `kit.css`: the Know your kit page and its drawings.
-- `js/page.js`: small helpers shared by the planner and the kit page.
+- `js/start.js`, `start.css`: the six stages and the reflex game.
+- `js/page.js`: small helpers shared by the start, planner and kit pages.
 - `js/scene.js`: takes the simulated photo (blur, motion, exposure, noise).
 - `js/light.js`: the sun, sky and gnome in the light lesson.
 - `js/frame.js`: framing, the sideways step and the path in the composition lesson.

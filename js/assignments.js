@@ -13,11 +13,12 @@
  * step.diagram  part of the camera to show; leave out for none
  * step.square   true to mark the square that Facebook's photo grid keeps
  * step.practice true if finishing this step shouldn't mark the assignment as finished
- * set.t         0 switches off the rostrum light at assembly, so the face is two stops darker
+ * set.t         0 switches off the rostrum light at assembly, so the face is two stops darker;
+ *               2 puts a spotlight on the dancers, so they are two stops brighter
  * step.level    meter reading the camera aims for when it adjusts (default 0)
- * step.mood     how the group in front of you is behaving, or 'blocked' at a performance
+ * step.mood     how the group in front of you is behaving, or 'blocked' or 'glow' at a performance
  * set.j         0 leaves the focus box on the curtain between two people at prize giving
- * step.act      'faults' for things that go wrong at prize giving;
+ * step.act      'faults' for things that go wrong at prize giving or a performance;
  *               'band' to swap the dancers for a band; step.moments: its own Moment names
  * step.choices  things to say: { say, good, mood, why }
  * step.script   lines to read aloud; step.checks: boxes to tick afterwards
@@ -291,10 +292,10 @@
       limits: { a: [2, 7], s: [0, 6], f: [2, 4] },
       rings: ['m', 's', 'i'],
       card: {
-        settings: ['Dance and martial arts: 1/500, f/2.8, ISO 3200 or more', 'Band, choir and singers: 1/125 to 1/250, ISO 800 to 1600', 'Manual mode and a fixed white balance, about 5200', 'Flash off, silent shutter, screen brightness low', 'Burst mode for leaps and kicks'],
+        settings: ['Dance and martial arts: 1/500, f/2.8, ISO 3200 or more', 'Band, choir and singers: 1/125 to 1/250, ISO 800 to 1600', 'Manual mode and a fixed white balance, about 5200', 'Spotlight on: lower the ISO until white costumes show detail', 'Flash off, silent shutter, screen folded in', 'Single focus point on a performer, and burst mode for leaps and kicks'],
         shots: ['The whole stage, with everyone in position', 'One performer, face and hands', 'The conductor or leader', 'The final pose, then the bow', 'The audience clapping', 'Backstage: nerves, costumes, tuning up'],
         say: ['“Good afternoon, I’m from the photo team. May I shoot your rehearsal?”', '“Where is the best place to stand so I’m not in anyone’s way?”', '“When is the big moment, and which side does it face?”', '“That was great. Can I get everyone together before you change?”'],
-        before: ['Go to the rehearsal. You can move around, and you learn when the leap comes', 'Ask for the programme and mark the moments you need', 'Pick a side aisle or the back, and stay low', 'Change places only during applause']
+        before: ['Go to the rehearsal. You can move around, and you learn when the leap comes', 'Ask for the programme and mark the big moments, with what comes just before', 'Test shot under the show lights: zoom in and look for dark stripes', 'Pick a side aisle or the back, and stay low', 'Change places only during applause']
       },
       steps: [
         {
@@ -324,6 +325,17 @@
           set: { m: 1, a: 2, s: 0, i: 6 }, use: ['m', 's'], auto: ['i']
         },
         {
+          title: 'White faces in a spotlight',
+          body: '<p>One spotlight, and the rest of the stage is black. The camera measures the <b>whole picture</b>, finds it dark, and makes everything brighter. Faces and white costumes lose all their detail.</p><p>Turn the ring so it measures <b>the face</b>. The ISO comes down two stops and the dancers appear. The stage goes dark, and it should: that’s how it looked.</p><p><b>So it doesn’t happen:</b> use M. When a spotlight comes on, lower the ISO until you can see the folds in a white costume.</p>',
+          set: { m: 3, a: 2, s: 1, i: 5, f: 3, t: 2 }, use: ['n'], auto: ['i'], rings: ['n', 's', 'i']
+        },
+        {
+          title: 'Four things that spoil the picture',
+          body: '<p>Turn the ring to see each one.</p><ol class="fix-steps"><li><b>Dark stripes.</b> The stage lights flicker, and silent mode records it. Try 1/100 if nobody is jumping, or ask if you may switch silent mode off.</li><li><b>Feet cut off.</b> Dancers jump and reach. Zoom out a little and leave space all round.</li><li><b>Wrong focus.</b> The camera chose the heads in front of you. Use single-point and put the box on a dancer.</li><li><b>Too late.</b> If you press when you see the leap, you get the landing. Start the burst <b>just before</b> the beat.</li></ol>',
+          set: { m: 0, a: 2, s: 1, i: 5 }, use: ['m'], rings: ['m', 's', 'i'], act: 'faults',
+          moments: ['Stripes', 'Feet cut off', 'Wrong focus', 'Too late']
+        },
+        {
           title: 'Get your place before the show',
           body: '<p>This is the view if you arrive when the lights go down. You need a clear line to the stage, without blocking anyone. How do you get it?</p>',
           mood: 'blocked', set: { m: 2, a: 2, s: 1, i: 5 },
@@ -334,12 +346,31 @@
           ]
         },
         {
+          title: 'Your screen is shining',
+          body: '<p>The hall is dark and your screen is on full brightness. A teacher leans over and whispers, “That light is very distracting.” What do you do?</p>',
+          mood: 'glow', set: { m: 3, a: 2, s: 1, i: 5 },
+          choices: [
+            { say: 'Whisper “Sorry,” fold the screen in, and use the viewfinder.', mood: 'clear', good: true, why: 'Quick, polite, and you keep shooting. Next time, do it before the lights go down.' },
+            { say: 'Explain that you’re the official photographer.', mood: 'glow', why: 'They still can’t see the show, and now you’re talking as well. Fix the light first.' },
+            { say: 'Pack up and go home.', mood: 'glow', why: 'Nobody asked you to leave. They asked you to turn off a light, and the dancers still need their pictures.' }
+          ]
+        },
+        {
+          title: 'Solve it at the rehearsal',
+          body: '<p>Almost every problem here can be found at the rehearsal, when nobody minds. Find the teacher in charge and read these aloud:</p>',
+          practice: true, set: { m: 2, a: 2, s: 1, i: 5 },
+          script: ['“When is the big moment, and which side does it face?”', '“Are there any spotlights, blackouts or smoke?”', '“May I use the normal shutter during the music? It makes a small click.”'],
+          checks: ['I wrote the big moments on my programme, with the song and what comes just before', 'I took a test shot under the real show lights, and zoomed in to look for stripes', 'I can see detail in the white costumes, and I wrote down the ISO', 'Flash off, sounds off, screen folded in or turned down', 'AF-C, single-point and fast burst, tested on somebody jumping', 'Another photographer covers the other side, so we don’t take the same picture'],
+          done: 'You know the show now. On the day, get ready one beat early every time.'
+        },
+        {
           title: 'Your turn: the poster photo',
-          body: '<p>Next year’s poster needs one picture of the dance, with faces people will recognise. The camera sets the ISO for you.</p>',
-          set: { m: 0, a: 2, s: 5, i: 1, l: 1 }, use: ['m', 'l', 's'], auto: ['i'], rings: ['m', 'l', 's'],
+          body: '<p>Next year’s poster needs one picture of the dance, with faces people will recognise. There’s a spotlight on the dancers, and the camera sets the ISO for you.</p>',
+          set: { m: 0, a: 2, s: 5, i: 1, l: 1, t: 2 }, use: ['m', 'n', 'l', 's'], auto: ['i'], rings: ['m', 'n', 'l', 's'],
           goals: [
             { text: 'Top of the leap, or the final pose', ok: function (st) { return st.m >= 2; } },
             { text: 'Faces in white light', ok: function (st) { return st.l === 0; } },
+            { text: 'Measured on the face, so it isn’t too bright', ok: function (st) { return st.n === 1; } },
             { text: 'Shutter 1/500 or faster', ok: function (st) { return st.s <= 1; } }
           ],
           done: 'That’s your poster. Show the dancers the picture afterwards, and they’ll welcome you at the next rehearsal.'

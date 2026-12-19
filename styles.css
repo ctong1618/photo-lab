@@ -42,6 +42,8 @@ article:focus { outline: none; }
   border-bottom: 1px solid var(--line);
 }
 h1 { margin: 0; font: 600 21px/1.2 var(--din); }
+h1 a { color: inherit; text-decoration: none; }
+h1 small { display: block; font: 13px/1.4 var(--text); color: var(--orange-ink); text-decoration: underline; text-underline-offset: 3px; }
 #lessons { display: grid; gap: 2px; min-width: 0; flex: 1 1 0; }
 .lesson-group { position: relative; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .lesson-group > span { flex: 0 0 104px; font-size: 13px; color: var(--ink-soft); }
@@ -116,9 +118,9 @@ main {
 .meter.level i { border-bottom-color: var(--good); }
 
 /* rings */
-.rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
 .ring-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; font: 500 15px/1.4 var(--din); }
-.ring-head small { font: 13px/1.4 var(--text); color: var(--ink-soft); }
+.ring-head small { font: 13px/1.4 var(--text); color: var(--ink-soft); white-space: nowrap; }
 .ring {
   position: relative;
   height: 62px;
