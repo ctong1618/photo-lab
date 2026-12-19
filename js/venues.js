@@ -105,7 +105,7 @@
       const up = r() > 0.45;
       person(g, {
         x: x, y: 424 + r() * 8, h: 205 + r() * 24, skin: SKIN[n % 6], hair: HAIR[n % 4],
-        style: ['short', 'plaits', 'bob', 'short', n === 9 ? 'scarf' : 'pony'][n % 5], scarf: '#3a3f55',
+        style: ['short', 'plaits', 'bob', 'short', 'pony'][n % 5],
         top: houses[Math.floor((x + 50) / 275) % 4], bottom: '#30323a', look: r() - 0.7, mouth: up ? 'open' : 'smile',
         arms: up ? [[-150, -170], [140, 175]] : [[-20, 40], [20, -40]]
       });
@@ -179,12 +179,12 @@
     const r = rng(31);
     [[500, 33], [575, 44], [660, 58]].forEach(function (row) {
       for (let x = -40 + r() * 30; x < 1060; x += row[1] * 2.15) {
-        const n = Math.floor(r() * 12), s = row[1] * (0.94 + r() * 0.12), y = row[0] + r() * 8, scarf = n === 6 && row[1] === 44, plaits = n % 3 === 1;
+        const n = Math.floor(r() * 12), s = row[1] * (0.94 + r() * 0.12), y = row[0] + r() * 8, plaits = n % 3 === 1;
         fill(g, '#e9eae4', x - s * 1.05, y + s * 0.9, s * 2.1, 200);
-        if (!scarf) fill(g, SKIN[n % 6], x - s * 0.22, y + s * 0.6, s * 0.44, s * 0.36);
-        g.fillStyle = scarf ? '#d9d9d2' : HAIR[n % 4];
+        fill(g, SKIN[n % 6], x - s * 0.22, y + s * 0.6, s * 0.44, s * 0.36);
+        g.fillStyle = HAIR[n % 4];
         g.beginPath(); g.ellipse(x, y, s * 0.66, s * 0.8, 0, 0, 7); g.fill();
-        if (plaits && !scarf) [-1, 1].forEach(function (k) { g.beginPath(); g.ellipse(x + k * s * 0.5, y + s * 1.1, s * 0.13, s * 0.62, 0, 0, 7); g.fill(); });
+        if (plaits) [-1, 1].forEach(function (k) { g.beginPath(); g.ellipse(x + k * s * 0.5, y + s * 1.1, s * 0.13, s * 0.62, 0, 0, 7); g.fill(); });
       }
     });
   }
@@ -220,7 +220,7 @@
         const inward = n < 3 ? 0.45 : -0.45;
         person(g, Object.assign({
           x: s[0], y: s[1], h: s[2], sit: true, skin: SKIN[(n * 5 + 2) % 6], hair: HAIR[n % 4],
-          style: ['bob', 'short', 'plaits', 'pony', 'short', 'bob'][n], scarf: '#7a6a8c',
+          style: ['bob', 'short', 'plaits', 'pony', 'short', 'bob'][n],
           top: shirts[n % 5], bottom: '#3a3c44', trousers: true
         }, mood, { look: m === 0 ? 0 : m === 1 && n % 2 ? -inward : inward },
         m === 2 && n % 2 ? { arms: [[-35, 120], [35, -120]] } : {}, m === 0 ? { hold: phone } : {}));
@@ -316,7 +316,7 @@
   // The two teachers are third and fourth in the front row.
   function dressTeacher(o, k) {
     if (k === 2) Object.assign(o, TEACHER, { skirt: false });
-    if (k === 3) Object.assign(o, TEACHER, { skirt: false, top: '#5d3a52', style: 'bob', tie: null });
+    if (k === 3) Object.assign(o, TEACHER, { skirt: false, top: '#5d3a52', style: 'bob', tie: null, skin: '#a9744c' });
   }
   function row(name, mood, shot) {
     const R = ROWS[name];
@@ -671,7 +671,7 @@
       });
       person(g, o);
       if (high) { // from above you mostly see hair
-        g.fillStyle = o.style === 'scarf' ? '#f1f1ee' : o.hair;
+        g.fillStyle = o.hair;
         g.beginPath(); g.ellipse(s.x, s.head - 3.4 * s.u, 9 * s.u, 8.8 * s.u, 0, 0, 7); g.fill();
       }
     };

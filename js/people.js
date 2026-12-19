@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  // Chosen to look like this school: most students are Chinese, with a few others.
-  const SKIN = ['#f3cfaa', '#ecc096', '#f0c8a0', '#a9744c', '#e8b98e', '#f4d5b4'];
+  // Chosen to look like this school: the students are Chinese. Teachers can be given their own `skin`.
+  const SKIN = ['#f3cfaa', '#ecc096', '#f0c8a0', '#efc79e', '#e8b98e', '#f4d5b4'];
   const HAIR = ['#1b1818', '#221c1a', '#2a211d', '#15151a'];
 
   function shade(hex, k) {
@@ -13,7 +13,7 @@
     }).join(',') + ')';
   }
 
-  /* o: x, y (feet), h (standing height), skin, hair, style: short|bob|pony|plaits|scarf, shoes,
+  /* o: x, y (feet), h (standing height), skin, hair, style: short|bob|pony|plaits, shoes,
      top, bottom, skirt, trousers, tie, long (sleeves), jacket, number, sit, lean (degrees),
      arms and legs: [[upper, lower], [upper, lower]] in degrees, 0 = down, 90 = right,
      forearms (false: upper arms only), front (both arms drawn over the body), look: -1..1, eyes: open|shut|down|squint,
@@ -93,29 +93,17 @@
 
     line([0, -35 * u], [0, -38 * u], 5.5, shade(skin, 0.85));
     const hy = -44;
-    if (o.style !== 'scarf') {
-      dot(-7.9 + look * 2, hy + 0.6, 1.5, 2.2, shade(skin, 0.9));
-      dot(7.9 + look * 2, hy + 0.6, 1.5, 2.2, shade(skin, 0.9));
-    }
+    dot(-7.9 + look * 2, hy + 0.6, 1.5, 2.2, shade(skin, 0.9));
+    dot(7.9 + look * 2, hy + 0.6, 1.5, 2.2, shade(skin, 0.9));
     dot(0, hy, 7.9, 8.8, skin);
-    if (o.style === 'scarf') {
-      g.fillStyle = o.scarf || '#f1f1ee';
-      g.beginPath(); g.ellipse(0, (hy + 1) * u, 10 * u, 11 * u, 0, 0, 7); g.fill();
-      g.beginPath();
-      g.moveTo(-9 * u, -42 * u); g.quadraticCurveTo(-13 * u, -30 * u, -8 * u, -24 * u);
-      g.lineTo(8 * u, -24 * u); g.quadraticCurveTo(13 * u, -30 * u, 9 * u, -42 * u);
-      g.fill();
-      dot(look * 1.2, hy + 0.6, 6.4, 7.4, skin);
-    } else {
-      g.fillStyle = hair;
-      g.beginPath();
-      g.moveTo(-8.6 * u, (hy + 1) * u);
-      g.quadraticCurveTo(-10 * u, (hy - 11) * u, 0, (hy - 10.6) * u);
-      g.quadraticCurveTo(10 * u, (hy - 11) * u, 8.6 * u, (hy + 1) * u);
-      g.quadraticCurveTo(7.5 * u, (hy - 4) * u, (3 + look * 3) * u, (hy - 5) * u);
-      g.quadraticCurveTo((-2 + look * 3) * u, (hy - 3.4) * u, -6.6 * u, (hy - 3.8) * u);
-      g.fill();
-    }
+    g.fillStyle = hair;
+    g.beginPath();
+    g.moveTo(-8.6 * u, (hy + 1) * u);
+    g.quadraticCurveTo(-10 * u, (hy - 11) * u, 0, (hy - 10.6) * u);
+    g.quadraticCurveTo(10 * u, (hy - 11) * u, 8.6 * u, (hy + 1) * u);
+    g.quadraticCurveTo(7.5 * u, (hy - 4) * u, (3 + look * 3) * u, (hy - 5) * u);
+    g.quadraticCurveTo((-2 + look * 3) * u, (hy - 3.4) * u, -6.6 * u, (hy - 3.8) * u);
+    g.fill();
 
     if (o.style === 'plaits') {
       [-1, 1].forEach(function (side) {
@@ -155,11 +143,11 @@
 
   // A student in uniform, with a steady but varied look for each number.
   function student(n, extra) {
-    const style = n % 21 === 4 ? 'scarf' : ['short', 'plaits', 'short', 'bob', 'pony', 'short', 'plaits'][n % 7];
+    const style = ['short', 'plaits', 'short', 'bob', 'pony', 'short', 'plaits'][n % 7];
     return Object.assign({
       skin: SKIN[(n * 5 + 1) % 6], hair: HAIR[n % 4], style: style,
       skirt: style !== 'short', trousers: style === 'short', top: '#f5f5f2', bottom: '#e6e8ea',
-      tie: style === 'scarf' ? null : '#22386e', shoes: '#f2f2ee'
+      tie: '#22386e', shoes: '#f2f2ee'
     }, extra);
   }
   const TEACHER = { top: '#31485f', bottom: '#2b2d33', long: true, trousers: true, jacket: true, tie: '#9b2f2a', style: 'short', shoes: '#26282c' };
