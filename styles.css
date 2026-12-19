@@ -56,7 +56,10 @@ h1 { margin: 0; font: 600 21px/1.2 var(--din); }
 #lessons .tick { color: var(--good); margin-left: 6px; }
 #lessons a[aria-current] .tick { color: var(--orange); }
 
-.plan-link { margin-left: auto; padding: 9px 16px; border-radius: 5px; background: var(--orange); color: var(--ink); font: 600 16px/1.3 var(--din); text-decoration: none; }
+.pages { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.kit-link { padding: 8px 15px; border: 1px solid var(--ink-soft); border-radius: 5px; color: var(--ink); font: 600 16px/1.3 var(--din); text-decoration: none; }
+.kit-link:hover { background: var(--card-light); }
+.plan-link { padding: 9px 16px; border-radius: 5px; background: var(--orange); color: var(--ink); font: 600 16px/1.3 var(--din); text-decoration: none; }
 .plan-link:hover { background: #ffb55f; }
 
 /* layout */
@@ -207,6 +210,11 @@ article p { margin: 0 0 10px; max-width: 60ch; }
 .job { padding: 8px 12px; background: var(--card-light); border-radius: 5px; font-size: 15px; }
 article a { color: var(--orange-ink); text-underline-offset: 3px; }
 
+.kit { padding: 10px 14px 12px; background: var(--card-light); border-radius: 5px; font-size: 15px; line-height: 1.45; }
+.kit h3 { margin: 0 0 4px; font: 600 16px/1.3 var(--din); }
+.kit p { margin: 0 0 6px; }
+.kit a { color: var(--orange-ink); text-underline-offset: 3px; }
+
 /* practice: what to say */
 .choices { display: grid; gap: 8px; margin: 4px 0 12px; }
 .choices button { text-align: left; padding: 10px 14px; border: 1px solid var(--ink-soft); border-radius: 5px; background: var(--card-light); line-height: 1.45; }
@@ -276,6 +284,7 @@ article a { color: var(--orange-ink); text-underline-offset: 3px; }
   #text { order: 3; }
   .under { order: 4; padding: 0; }
   .rings { order: 5; }
+  .kit { order: 6; }
   .diagram { order: 6; }
   .card-open { order: 7; }
   .move { order: 8; }
@@ -288,5 +297,5 @@ article a { color: var(--orange-ink); text-underline-offset: 3px; }
   .lesson-group { flex-wrap: wrap; }
   .lesson-group > span { flex-basis: 88px; }
   #lessons a { padding-inline: 8px; font-size: 15px; }
-  .plan-link { padding-inline: 12px; }
+  .plan-link, .kit-link { padding-inline: 12px; }
 }

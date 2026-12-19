@@ -5,18 +5,7 @@
   const { SHOTS, SPOTS, EVENT } = PhotoShots;
   const $ = function (id) { return document.getElementById(id); };
 
-  // Build an element. Text always goes in as text, never as HTML.
-  function el(tag, props, children) {
-    const e = document.createElement(tag);
-    Object.keys(props || {}).forEach(function (k) {
-      if (k === 'class') e.className = props[k];
-      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), props[k]);
-      else if (k in e && k !== 'list') e[k] = props[k];
-      else e.setAttribute(k, props[k]);
-    });
-    [].concat(children === undefined ? [] : children).forEach(function (c) { if (c !== null) e.append(c); });
-    return e;
-  }
+  const { el, read, write } = PhotoPage;
 
   /* ---------- pictures, drawn by the same simulated camera ---------- */
   let scene = null;
@@ -54,13 +43,6 @@
     return img;
   }
   function shot(id) { return SHOTS.find(function (s) { return s.id === id; }); }
-
-  function read(key, other) {
-    try { return JSON.parse(localStorage.getItem(key)) || other; } catch (e) { return other; }
-  }
-  function write(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
-  }
 
   /* ---------- practise ---------- */
   let answers = EVENT.items.map(function () { return {}; }), peeks = 0;

@@ -357,17 +357,30 @@
   /* ---------- pocket card ---------- */
   function showCard() {
     const c = lesson.card, talk = lesson.id === 'charge';
+    const job = PhotoGear.JOBS.find(function (j) { return j.id === lesson.id; });
     function part(title, items) {
       return '<section><h3>' + title + '</h3><ul>' + items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></section>';
     }
     $('card-body').innerHTML = '<h2>' + lesson.title + '</h2><div class="card-parts">' + part('Before you go', c.before.concat('Check the school’s list of students who must not appear in photos')) +
       part(talk ? 'How to stand and speak' : 'Starting settings', c.settings) + part(talk ? 'The order' : 'Photos to get', c.shots) +
-      part('What to say', c.say) + '</div>';
+      part('What to say', c.say) + (job ? part('On your Nikon', ['Lens: ' + PhotoGear.LENSES[job.lens].short + '. ' + job.other,
+        'Back dial: shutter. Front dial: aperture', 'Hold ISO, Fn1 (white balance) or Fn2 (focus), then turn a dial', 'Hold the release mode button, back left, for single or burst']) : '') + '</div>';
     $('card').showModal();
   }
   $('card-open').addEventListener('click', showCard);
   $('card-print').addEventListener('click', function () { window.print(); });
   $('card-close').addEventListener('click', function () { $('card').close(); });
+
+  /* ---------- how to do this step on the club's own camera (gear.js) ---------- */
+  function drawKit() {
+    const { JOBS, LENSES, RING_HELP } = PhotoGear;
+    const job = JOBS.find(function (j) { return j.id === lesson.id; });
+    const lines = step.use.map(function (r) { return RING_HELP[r]; })
+      .filter(function (t, n, all) { return t && all.indexOf(t) === n; });
+    $('kit').hidden = !lines.length;
+    $('kit').innerHTML = '<h3>On your Nikon</h3>' + lines.map(function (t) { return '<p>' + t + '</p>'; }).join('') +
+      (job ? '<p>Lens: <b>' + LENSES[job.lens].short + '</b>. ' + job.other + '</p><a href="kit.html#set-' + job.id + '">Practise setting the camera for this</a>' : '<a href="kit.html">Find these on the camera</a>');
+  }
 
   function open(first) {
     const m = location.hash.match(/^#\/([a-z]+)\/(\d+)$/);
@@ -402,6 +415,7 @@
       ? '<ul class="goals">' + step.goals.map(function (g) { return '<li>' + g.text + '<span></span></li>'; }).join('') + '</ul><p class="done" role="status"></p>'
       : '');
     addPractice();
+    drawKit();
     $('back').disabled = !neighbour(-1);
     const next = neighbour(1);
     $('next').disabled = !next;

@@ -9,6 +9,10 @@ Before a real event, students use **Plan an event** (`plan.html`). They practise
 event, then turn the real programme into a picture shot list to print. Plans are saved only in
 the browser they were made in.
 
+**Know your kit** (`kit.html`) is about the club's own camera and lenses: a Nikon Z5 II and three
+Tamron zooms. Students find the controls, set the camera for each assignment, choose a lens, fix
+problems, then repeat it on the real camera. It assumes the camera's buttons are at default settings.
+
 ## Adding a new kind of photo
 
 1. `js/venues.js`: add the scene. The comment at the top explains how scenes are built.
@@ -21,6 +25,9 @@ the browser they were made in.
 - `js/venues.js`: the school scenes. `js/people.js`: the students and teachers in them.
 - `js/shots.js`: the pictures in the planner, and the practice event.
 - `js/plan.js`, `plan.css`: the planner page.
+- `js/gear.js`: facts about the camera and lenses, and all the questions in Know your kit.
+- `js/kit.js`, `js/camera.js`, `kit.css`: the Know your kit page and its drawings.
+- `js/page.js`: small helpers shared by the planner and the kit page.
 - `js/scene.js`: takes the simulated photo (blur, motion, exposure, noise).
 - `js/light.js`: the sun, sky and gnome in the light lesson.
 - `js/frame.js`: framing, the sideways step and the path in the composition lesson.

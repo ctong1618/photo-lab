@@ -289,7 +289,7 @@
       limits: { a: [2, 7], s: [2, 6] },
       rings: ['g', 'a', 'm'],
       card: {
-        settings: ['Tripod, lens about 35 mm, not wider than 24 mm', 'Aperture f/5.6 to f/8', 'Shutter 1/60 to 1/125', 'ISO as needed, 1600 to 6400 in a hall', 'Focus on the middle row'],
+        settings: ['Tripod, lens about 35 mm', 'Aperture f/5.6 to f/8', 'Shutter 1/60 to 1/125', 'ISO as needed, 1600 to 6400 in a hall', 'Focus on the middle row'],
         shots: ['At least five takes of every group', 'One formal, one waving or cheering', 'The VIPs alone, while everyone is in place', 'One wide view with the whole hall', 'On trips: faces in even light, with the landmark above them'],
         say: ['“Good morning everyone! Photo team here. Eyes on me, please.”', '“Tallest at the back. Front row, please sit.”', '“If you can’t see my camera, it can’t see you.”', '“Chins up, big smiles. Three, two, one!”', '“Two more, stay there. And done. Thank you!”'],
         before: ['Set out chairs and benches before the group arrives', 'Choose a plain background, with windows behind you, not behind them', 'Check each bench is steady', 'Very large group: shoot from the stage or a balcony', 'Know the number of people, and who sits in the centre']
@@ -393,10 +393,10 @@
       id: 'activities', title: 'Hands-on', group: 'assignments',
       venue: 'table', lux: 1, place: 'workroom, window light', handheld: true,
       moments: ['Posing', 'Heads down', 'Sharing'],
-      limits: { a: [1, 5], s: [1, 6], f: [1, 3] },
+      limits: { a: [2, 5], s: [1, 6], f: [1, 3] },
       rings: ['e', 'm', 's'],
       card: {
-        settings: ['One person: f/2 to f/2.8', 'The whole table: f/5.6', 'Shutter 1/125, or 1/250 for stirring and hammering', 'ISO 400 to 1600 near a window', 'Flash off: it shines on plastic, plates and glasses'],
+        settings: ['One person: f/2.8', 'The whole table: f/5.6', 'Shutter 1/125, or 1/250 for stirring and hammering', 'ISO 400 to 1600 near a window', 'Flash off: it shines on plastic, plates and glasses'],
         shots: ['Faces and hands in the same picture', 'Hands only, close up', 'From straight above, showing the materials', 'Somebody helping a friend', 'The finished work, held by the person who made it', 'The teacher or guide joining in'],
         say: ['“Hi, I’m from the photo team. Please carry on, I’ll be here for ten minutes.”', '“What are you making?”', '“Could you show your friend how you did that?”', '“May I move this bottle for a moment? I’ll put it back.”'],
         before: ['Ask the teacher when the most interesting part happens', 'Clear bottles, phones and bags before you shoot', 'Check that goggles, gloves and aprons are worn properly', 'Keep names, marks and phone screens out of the picture', 'Never lean over hot pans, blades or chemicals']
@@ -424,8 +424,8 @@
         },
         {
           title: 'One student, or the whole team?',
-          body: '<p>At f/2 the student in the middle is sharp, the friends beside are a little soft and the bookshelf blurs. Use it to tell one person’s story.</p><p>At <b>f/5.6</b> the whole table is clear, which shows teamwork. Choose before you shoot. The camera raises the ISO as the hole gets smaller.</p>',
-          diagram: 'iris', set: { e: 1, m: 2, u: 1, a: 1, s: 2, i: 2, f: 2 }, use: ['a'], auto: ['i', 's'], rings: ['a', 's', 'i']
+          body: '<p>At f/2.8 the student in the middle is sharp, the friends beside are a little soft and the bookshelf blurs. Use it to tell one person’s story.</p><p>At <b>f/5.6</b> the whole table is clear, which shows teamwork. Choose before you shoot. The camera raises the ISO as the hole gets smaller.</p>',
+          diagram: 'iris', set: { e: 1, m: 2, u: 1, a: 2, s: 2, i: 3, f: 2 }, use: ['a'], auto: ['i', 's'], rings: ['a', 's', 'i']
         },
         {
           title: 'Say hello, then disappear',

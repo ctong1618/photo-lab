@@ -12,7 +12,10 @@
   <header class="top">
     <h1>Photo Lab</h1>
     <nav id="lessons" aria-label="Lessons"></nav>
-    <a class="plan-link" href="plan.html">Plan an event</a>
+    <div class="pages">
+      <a class="kit-link" href="kit.html">Know your kit</a>
+      <a class="plan-link" href="plan.html">Plan an event</a>
+    </div>
   </header>
 
   <main>
@@ -34,6 +37,7 @@
       <nav class="steps" id="steps" aria-label="Steps in this lesson"></nav>
       <div class="diagram" id="diagram"></div>
       <article id="text" tabindex="-1"></article>
+      <aside id="kit" class="kit" aria-label="On your Nikon" hidden></aside>
       <button type="button" id="card-open" class="card-open">Pocket card for this assignment</button>
       <div class="move">
         <button type="button" id="back">Back</button>
@@ -57,6 +61,7 @@
   <script src="js/scene.js"></script>
   <script src="js/lessons.js"></script>
   <script src="js/assignments.js"></script>
+  <script src="js/gear.js"></script>
   <script src="js/diagrams.js"></script>
   <script src="js/app.js"></script>
 </body>
